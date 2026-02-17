@@ -1,0 +1,3257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farillio ISMS Command Centre — ISO 27001 Certification Roadmap</title>
+<link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --burgundy: #931602;
+    --burgundy-dark: #6b1001;
+    --burgundy-light: #fdf6f4;
+    --gold: #f0a500;
+    --gold-light: #fef3c7;
+    --green: #059669;
+    --green-light: #d1fae5;
+    --green-dark: #065f46;
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-800);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .master-header {
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 60%, #4a0a01 100%);
+    color: white;
+    padding: 20px 32px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 24px rgba(147,22,2,0.35);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header-logo {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    backdrop-filter: blur(4px);
+  }
+
+  .header-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .header-subtitle { font-size: 11px; opacity: 0.75; font-weight: 300; margin-top: 1px; }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--slate-900);
+  }
+  .btn-primary:hover { background: #fbbf24; transform: translateY(-1px); }
+
+  .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--burgundy);
+    border: 1px solid var(--slate-200);
+  }
+  .btn-outline:hover { background: var(--burgundy-light); border-color: var(--burgundy); }
+
+  .btn-success {
+    background: var(--green);
+    color: white;
+    border: none;
+  }
+  .btn-success:hover { background: var(--green-dark); }
+
+  .btn-danger {
+    background: var(--red);
+    color: white;
+    border: none;
+  }
+  .btn-danger:hover { background: #b91c1c; }
+
+  .btn-upload-inline {
+    background: var(--blue-light);
+    color: var(--blue);
+    border: 1px solid #93c5fd;
+    padding: 3px 8px;
+    font-size: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-upload-inline:hover { background: var(--blue); color: white; }
+
+  .btn-download-inline {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border: 1px solid #86efac;
+    padding: 3px 8px;
+    font-size: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-download-inline:hover { background: var(--green); color: white; }
+
+  /* Progress strip */
+  .progress-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #fbbf24, #fde68a);
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  .stats-pills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  .stat-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .dot-done { background: #4ade80; }
+  .dot-progress { background: #fbbf24; }
+  .dot-todo { background: rgba(255,255,255,0.35); }
+  .dot-blocked { background: #f87171; }
+  .dot-files { background: #60a5fa; }
+
+  /* ── TABS ── */
+  .tab-bar {
+    background: white;
+    border-bottom: 1px solid var(--slate-200);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 90px;
+    z-index: 999;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab-btn {
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    color: var(--slate-500);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn:hover { color: var(--burgundy); }
+  .tab-btn.active {
+    color: var(--burgundy);
+    border-bottom-color: var(--burgundy);
+  }
+
+  .tab-badge {
+    background: var(--burgundy-light);
+    color: var(--burgundy);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+
+  .tab-panel {
+    display: none;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 24px 24px 80px;
+  }
+  .tab-panel.active { display: block; }
+
+  /* ── SEARCH / FILTERS ── */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    padding: 9px 14px 9px 36px;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 12px center no-repeat;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { outline: none; border-color: var(--burgundy); }
+
+  .filter-select {
+    padding: 9px 12px;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    background: white;
+    cursor: pointer;
+    min-width: 130px;
+  }
+  .filter-select:focus { outline: none; border-color: var(--burgundy); }
+
+  /* ── PHASE CONTAINERS ── */
+  .phase-section {
+    margin-bottom: 28px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--slate-200);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .phase-header:hover { filter: brightness(1.05); }
+
+  .phase-1 .phase-header { background: linear-gradient(135deg, #1e3a5f, #2d5a8e); color: white; }
+  .phase-2 .phase-header { background: linear-gradient(135deg, #5b2d8e, #7c3aed); color: white; }
+  .phase-3 .phase-header { background: linear-gradient(135deg, #065f46, #059669); color: white; }
+  .phase-4 .phase-header { background: linear-gradient(135deg, #92400e, #d97706); color: white; }
+  .phase-5 .phase-header { background: linear-gradient(135deg, #7f1d1d, #b91c1c); color: white; }
+
+  .phase-num {
+    font-size: 26px;
+    font-weight: 800;
+    opacity: 0.25;
+    min-width: 32px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .phase-info { flex: 1; }
+  .phase-title { font-size: 14px; font-weight: 700; }
+  .phase-desc { font-size: 10px; opacity: 0.8; margin-top: 1px; }
+
+  .phase-counter {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 16px;
+  }
+
+  .phase-chevron {
+    font-size: 14px;
+    transition: transform 0.3s;
+    opacity: 0.6;
+  }
+  .phase-chevron.collapsed { transform: rotate(-90deg); }
+
+  .phase-body {
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  /* ── DOCUMENT CARDS ── */
+  .doc-list {
+    padding: 8px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .doc-card {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--slate-100);
+    background: var(--slate-50);
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .doc-card:hover {
+    border-color: var(--slate-300);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+  .doc-card.status-done { border-left: 3px solid #4ade80; background: #f0fdf4; }
+  .doc-card.status-progress { border-left: 3px solid #fbbf24; background: #fffbeb; }
+  .doc-card.status-blocked { border-left: 3px solid #f87171; background: #fef2f2; }
+  .doc-card.status-todo { border-left: 3px solid var(--slate-300); }
+
+  .doc-step {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .doc-step.done { background: #4ade80; }
+  .doc-step.progress { background: #fbbf24; color: #333; }
+  .doc-step.todo { background: var(--slate-300); }
+  .doc-step.blocked { background: #f87171; }
+
+  .doc-content { min-width: 0; }
+
+  .doc-row-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .doc-id-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--burgundy);
+    background: var(--burgundy-light);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+
+  .doc-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-800);
+    flex: 1;
+    min-width: 0;
+  }
+  .doc-card.status-done .doc-name { text-decoration: line-through; color: var(--slate-400); }
+
+  .doc-version {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--blue-light);
+    color: var(--blue);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .doc-status-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .badge-done { background: #dcfce7; color: #166534; }
+  .badge-progress { background: #fef3c7; color: #92400e; }
+  .badge-planned { background: #e0e7ff; color: #3730a3; }
+  .badge-blocked { background: #fee2e2; color: #991b1b; }
+
+  .doc-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--slate-500);
+    flex-wrap: wrap;
+  }
+
+  .doc-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .doc-meta-label { color: var(--slate-400); }
+
+  .doc-deps {
+    display: flex;
+    gap: 4px;
+    margin-top: 5px;
+    flex-wrap: wrap;
+  }
+
+  .dep-chip {
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dep-in { background: #fdf6f4; color: var(--burgundy); border: 1px solid #e8ccc7; }
+  .dep-out { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+  .doc-note {
+    font-size: 10px;
+    color: var(--slate-400);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* File indicator on cards */
+  .doc-file-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    white-space: nowrap;
+  }
+
+  /* Toggle checkbox */
+  .doc-toggle {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--slate-300);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 12px;
+    background: white;
+  }
+  .doc-toggle:hover { border-color: var(--burgundy); }
+  .doc-toggle.checked { background: #4ade80; border-color: #4ade80; color: white; }
+
+  /* ── GATE MARKERS ── */
+  .gate-marker {
+    margin: 8px 12px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px dashed #d97706;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── CERTIFICATION JOURNEY ── */
+  .journey-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .journey-timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--burgundy), var(--green), var(--blue), var(--purple));
+    border-radius: 2px;
+  }
+
+  .journey-stage {
+    position: relative;
+    margin-bottom: 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--slate-200);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .journey-stage::before {
+    content: attr(data-stage);
+    position: absolute;
+    left: -40px;
+    top: 20px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 0 0 4px var(--slate-50);
+  }
+
+  .journey-stage.stage-complete::before { background: var(--green); }
+  .journey-stage.stage-current::before { background: var(--gold); color: var(--slate-900); }
+  .journey-stage.stage-future::before { background: var(--slate-300); }
+
+  .journey-title { font-size: 15px; font-weight: 700; color: var(--slate-800); }
+  .journey-timeline-label { font-size: 11px; color: var(--slate-500); margin-top: 2px; }
+  .journey-description { font-size: 12px; color: var(--slate-600); margin-top: 8px; line-height: 1.6; }
+
+  .journey-checklist {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .journey-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--slate-600);
+  }
+
+  .journey-check-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--slate-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+  }
+  .journey-check-icon.checked { background: var(--green); border-color: var(--green); color: white; }
+
+  /* ── FILING ARCHITECTURE ── */
+  .folder-tree { font-size: 12px; line-height: 1.4; }
+
+  .folder-node { margin-bottom: 4px; }
+
+  .folder-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-weight: 600;
+    color: var(--slate-700);
+  }
+  .folder-header:hover { background: var(--slate-100); }
+
+  .folder-icon { font-size: 16px; }
+
+  .folder-count {
+    font-size: 10px;
+    background: var(--slate-200);
+    color: var(--slate-600);
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  .folder-children {
+    padding-left: 28px;
+    border-left: 2px solid var(--slate-100);
+    margin-left: 20px;
+  }
+
+  .folder-doc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: var(--slate-600);
+    border-radius: 6px;
+    transition: background 0.15s;
+    cursor: default;
+  }
+  .folder-doc-item:hover { background: var(--slate-100); }
+
+  .folder-doc-status {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── DOCUMENT REGISTRY TABLE ── */
+  .registry-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--slate-200);
+  }
+
+  .registry-table th {
+    background: var(--slate-800);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  .registry-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--slate-100);
+    vertical-align: middle;
+  }
+
+  .registry-table tr:hover td { background: var(--slate-50); }
+  .registry-table tr:last-child td { border-bottom: none; }
+
+  /* ── VERSION HISTORY ── */
+  .version-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .version-entry {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    font-size: 11px;
+    align-items: flex-start;
+  }
+
+  .version-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    background: var(--purple-light);
+    color: var(--purple);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .version-info { flex: 1; }
+  .version-date { color: var(--slate-400); font-size: 10px; }
+  .version-desc { color: var(--slate-600); margin-top: 2px; }
+  .version-file-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-backdrop.show { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    padding: 24px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--slate-800);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-close {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: var(--slate-100);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--slate-500);
+  }
+  .modal-close:hover { background: var(--slate-200); }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--slate-600);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--burgundy);
+  }
+  .form-textarea { resize: vertical; min-height: 60px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ── UPLOAD ZONE ── */
+  .upload-zone {
+    border: 2px dashed var(--slate-300);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--slate-50);
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--burgundy);
+    background: var(--burgundy-light);
+    transform: scale(1.01);
+  }
+  .upload-zone.drag-over {
+    box-shadow: 0 0 0 3px rgba(147,22,2,0.15);
+  }
+  .upload-zone-icon {
+    font-size: 32px;
+    margin-bottom: 6px;
+    opacity: 0.6;
+  }
+  .upload-zone-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-700);
+  }
+  .upload-zone-hint {
+    font-size: 11px;
+    color: var(--slate-400);
+    margin-top: 3px;
+  }
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* File attached card */
+  .file-attached-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1px solid #93c5fd;
+    margin-top: 4px;
+  }
+  .file-attached-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .file-ext-docx { background: #1d4ed8; color: white; }
+  .file-ext-pdf { background: #dc2626; color: white; }
+  .file-ext-xlsx { background: #059669; color: white; }
+  .file-ext-default { background: var(--slate-500); color: white; }
+
+  .file-attached-info { flex: 1; min-width: 0; }
+  .file-attached-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate-800);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-attached-meta {
+    font-size: 10px;
+    color: var(--slate-500);
+    margin-top: 1px;
+  }
+  .file-attached-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .master-header { padding: 16px; }
+    .tab-bar { padding: 0 16px; }
+    .tab-panel { padding: 16px 12px 60px; }
+    .form-row { grid-template-columns: 1fr; }
+    .header-actions { display: none; }
+    .stats-pills { gap: 8px; }
+  }
+
+  @media print {
+    .master-header { position: static; }
+    .tab-bar { display: none; }
+    .doc-toggle { display: none; }
+  }
+
+  /* ── FLASH ── */
+  .export-flash {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 3000;
+    animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.5s forwards;
+  }
+
+  @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } }
+  @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+
+  /* Info cards */
+  .info-card {
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .info-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--slate-800);
+    margin-bottom: 8px;
+  }
+
+  .info-card p {
+    font-size: 12px;
+    color: var(--slate-600);
+    line-height: 1.6;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-card {
+    background: white;
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    color: var(--slate-500);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  .changelog-entry {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--slate-100);
+    font-size: 11px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .changelog-entry:last-child { border-bottom: none; }
+
+  .changelog-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--slate-400);
+    min-width: 100px;
+    flex-shrink: 0;
+  }
+
+  .changelog-type {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+  .changelog-type-status { background: #fef3c7; color: #92400e; }
+  .changelog-type-upload { background: #dbeafe; color: #1d4ed8; }
+  .changelog-type-version { background: #ede9fe; color: #7c3aed; }
+  .changelog-type-create { background: #d1fae5; color: #065f46; }
+  .changelog-type-edit { background: #fce7f3; color: #9d174d; }
+  .changelog-type-delete { background: #fee2e2; color: #991b1b; }
+
+  /* Changelog filters */
+  .changelog-filter-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .changelog-filter-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: 1px solid var(--slate-200);
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--slate-600);
+  }
+  .changelog-filter-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
+  .changelog-filter-btn.active { background: var(--burgundy); color: white; border-color: var(--burgundy); }
+
+  /* Confirm dialog */
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+  .confirm-box {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  .confirm-box h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .confirm-box p { font-size: 12px; color: var(--slate-600); margin-bottom: 16px; line-height: 1.6; }
+  .confirm-actions { display: flex; gap: 8px; justify-content: center; }
+
+  /* ── DOCUMENT EDITOR OVERLAY ── */
+  .editor-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: var(--slate-50);
+    flex-direction: column;
+  }
+  .editor-overlay.open { display: flex; }
+
+  .editor-topbar {
+    background: linear-gradient(135deg, var(--slate-800), var(--slate-900));
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .editor-topbar-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .editor-topbar-title h3 {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .editor-topbar-title span {
+    font-size: 11px;
+    opacity: 0.6;
+    font-weight: 400;
+  }
+
+  .editor-topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .editor-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .editor-badge-id {
+    background: rgba(147,22,2,0.3);
+    color: #fca5a5;
+  }
+  .editor-badge-version {
+    background: rgba(37,99,235,0.3);
+    color: #93c5fd;
+  }
+  .editor-badge-modified {
+    background: rgba(245,158,11,0.4);
+    color: #fde68a;
+    animation: pulse-badge 2s ease infinite;
+  }
+  @keyframes pulse-badge {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .btn-editor-save {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-editor-save:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-editor-save:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-editor-close {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-editor-close:hover { background: rgba(255,255,255,0.2); }
+
+  .editor-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .editor-loading {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--slate-500);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .editor-loading .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--slate-200);
+    border-top-color: var(--burgundy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .editor-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px 24px;
+    min-height: 0;
+  }
+
+  /* Quill customisations */
+  .editor-container .ql-toolbar {
+    background: white;
+    border: 1px solid var(--slate-200) !important;
+    border-radius: 10px 10px 0 0 !important;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 8px 12px !important;
+  }
+
+  .editor-container .ql-container {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--slate-200) !important;
+    border-top: none !important;
+    border-radius: 0 0 10px 10px !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-y: auto;
+  }
+
+  .editor-container .ql-editor {
+    padding: 24px 32px;
+    min-height: 300px;
+    color: var(--slate-800);
+  }
+
+  .editor-container .ql-editor h1 { font-size: 20px; font-weight: 700; color: var(--burgundy); margin-bottom: 8px; }
+  .editor-container .ql-editor h2 { font-size: 16px; font-weight: 700; color: var(--slate-800); margin-bottom: 6px; }
+  .editor-container .ql-editor h3 { font-size: 14px; font-weight: 600; color: var(--slate-700); margin-bottom: 4px; }
+  .editor-container .ql-editor p { margin-bottom: 8px; }
+  .editor-container .ql-editor table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  .editor-container .ql-editor table td, .editor-container .ql-editor table th {
+    border: 1px solid var(--slate-200);
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .editor-container .ql-editor table th { background: var(--slate-100); font-weight: 600; }
+
+  .editor-info-strip {
+    background: var(--blue-light);
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 16px 0 12px;
+    font-size: 11px;
+    color: #1e40af;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .editor-save-note {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #92400e;
+    flex-shrink: 0;
+  }
+
+  /* Edit content button styling */
+  .btn-edit-content {
+    background: linear-gradient(135deg, #1e3a5f, #2d5a8e);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-edit-content:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(30,58,95,0.3); }
+
+  .editor-unsupported {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--slate-500);
+    text-align: center;
+    padding: 40px;
+  }
+  .editor-unsupported .icon { font-size: 48px; opacity: 0.4; }
+  .editor-unsupported h4 { font-size: 16px; color: var(--slate-700); }
+  .editor-unsupported p { font-size: 12px; max-width: 400px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<div class="master-header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">F</div>
+      <div>
+        <div class="header-title">Farillio ISMS Command Centre</div>
+        <div class="header-subtitle">ISO 27001:2022 Certification Roadmap &amp; Document Management</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" onclick="exportState()">&#x2B07; Export State</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">&#x2B06; Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importState(event)">
+      <button class="btn btn-ghost" onclick="exportAllFiles()">&#x1F4E6; Export Files</button>
+      <button class="btn btn-primary" onclick="showModal('add')">+ Add Document</button>
+    </div>
+  </div>
+  <div class="progress-strip">
+    <div class="stats-pills">
+      <div class="stat-pill"><div class="stat-dot dot-done"></div><span id="hDone">0</span> Done</div>
+      <div class="stat-pill"><div class="stat-dot dot-progress"></div><span id="hProg">0</span> In Progress</div>
+      <div class="stat-pill"><div class="stat-dot dot-todo"></div><span id="hTodo">0</span> To Do</div>
+      <div class="stat-pill"><div class="stat-dot dot-blocked"></div><span id="hBlock">0</span> Blocked</div>
+      <div class="stat-pill"><div class="stat-dot dot-files"></div><span id="hFiles">0</span> Files Uploaded</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 / 0</div>
+  </div>
+</div>
+
+<!-- ═══════ TAB BAR ═══════ -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('roadmap')">&#x1F5FA; Roadmap</button>
+  <button class="tab-btn" onclick="switchTab('registry')">&#x1F4CB; Document Registry</button>
+  <button class="tab-btn" onclick="switchTab('versions')">&#x1F504; Version Control</button>
+  <button class="tab-btn" onclick="switchTab('filing')">&#x1F4C1; Filing Architecture</button>
+  <button class="tab-btn" onclick="switchTab('journey')">&#x1F3C6; Certification Journey</button>
+  <button class="tab-btn" onclick="switchTab('changelog')">&#x1F4DD; Change Log</button>
+</div>
+
+<!-- ═══════ TAB: ROADMAP ═══════ -->
+<div class="tab-panel active" id="panel-roadmap">
+  <div class="toolbar">
+    <input type="text" class="search-box" id="searchRoadmap" placeholder="Search documents..." oninput="renderRoadmap()">
+    <select class="filter-select" id="filterStatus" onchange="renderRoadmap()">
+      <option value="all">All Statuses</option>
+      <option value="done">Complete</option>
+      <option value="progress">In Progress</option>
+      <option value="todo">To Do</option>
+      <option value="blocked">Blocked</option>
+    </select>
+    <select class="filter-select" id="filterOwner" onchange="renderRoadmap()">
+      <option value="all">All Owners</option>
+      <option value="ISMS Manager">ISMS Manager</option>
+      <option value="CTO">CTO</option>
+      <option value="Compliance">Compliance</option>
+      <option value="Dept Heads">Dept Heads</option>
+      <option value="RMT">RMT</option>
+    </select>
+  </div>
+  <div id="roadmapContainer"></div>
+</div>
+
+<!-- ═══════ TAB: REGISTRY ═══════ -->
+<div class="tab-panel" id="panel-registry">
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="toolbar">
+    <input type="text" class="search-box" id="searchRegistry" placeholder="Search registry..." oninput="renderRegistry()">
+    <select class="filter-select" id="filterRegFolder" onchange="renderRegistry()">
+      <option value="all">All Folders</option>
+    </select>
+    <select class="filter-select" id="filterRegFileStatus" onchange="renderRegistry()">
+      <option value="all">All File States</option>
+      <option value="uploaded">Has File</option>
+      <option value="missing">No File</option>
+    </select>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="registry-table" id="registryTable">
+      <thead>
+        <tr>
+          <th>Doc ID</th>
+          <th>Title</th>
+          <th>Type</th>
+          <th>ISO Clause</th>
+          <th>Version</th>
+          <th>Status</th>
+          <th>File</th>
+          <th>Classification</th>
+          <th>Owner</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="registryBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════ TAB: VERSIONS ═══════ -->
+<div class="tab-panel" id="panel-versions">
+  <div class="toolbar">
+    <input type="text" class="search-box" id="searchVersions" placeholder="Search version history..." oninput="renderVersions()">
+  </div>
+  <div id="versionsContainer"></div>
+</div>
+
+<!-- ═══════ TAB: FILING ═══════ -->
+<div class="tab-panel" id="panel-filing">
+  <div class="info-card">
+    <h3>SharePoint Filing Architecture</h3>
+    <p>This view mirrors the ISMS Document Filing Reference Index (ISMS-IDX v1.0) and represents the definitive SharePoint folder structure per Clause 7.5. Each document has exactly one filing location. Operational evidence files under 06 — Operations &amp; Evidence regardless of which policy it supports. Filing rules comply with ISMS-036 Document Management Procedure v1.1.</p>
+  </div>
+  <div id="filingContainer"></div>
+</div>
+
+<!-- ═══════ TAB: CERTIFICATION JOURNEY ═══════ -->
+<div class="tab-panel" id="panel-journey">
+  <div class="info-card">
+    <h3>ISO 27001:2022 Certification Journey</h3>
+    <p>The complete path from ISMS implementation through Stage 1 Documentation Review, Stage 2 Certification Audit, and ongoing Surveillance/Recertification cycles. Target: Stage 1 audit H2 2026 per ISMS-003 v1.1 objectives.</p>
+  </div>
+  <div id="journeyContainer"></div>
+</div>
+
+<!-- ═══════ TAB: CHANGELOG ═══════ -->
+<div class="tab-panel" id="panel-changelog">
+  <div class="info-card">
+    <h3>Change Log &amp; Audit Trail</h3>
+    <p>All status changes, version updates, document uploads, and modifications are recorded here for audit evidence per ISMS-036 Section 7.5. This log supports ISO 27001 Clause 7.5.3 requirements for controlling documented information. Every file upload and replacement is tracked with full provenance.</p>
+  </div>
+  <div class="changelog-filter-bar" id="changelogFilters"></div>
+  <div class="toolbar">
+    <input type="text" class="search-box" id="searchChangelog" placeholder="Search change log..." oninput="renderChangelog()">
+    <button class="btn btn-sm btn-outline" onclick="exportChangelog()">&#x2B07; Export Log (CSV)</button>
+  </div>
+  <div id="changelogContainer" style="background:white;border:1px solid var(--slate-200);border-radius:12px;padding:16px;"></div>
+</div>
+
+<!-- ═══════ MODAL ═══════ -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="docModal">
+    <div class="modal-title">
+      <span id="modalTitle">Edit Document</span>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Hidden file inputs for registry quick uploads -->
+<input type="file" id="hiddenRegistryUpload" style="display:none">
+
+<!-- ═══════ DOCUMENT EDITOR OVERLAY ═══════ -->
+<div class="editor-overlay" id="editorOverlay">
+  <div class="editor-topbar">
+    <div class="editor-topbar-title">
+      <h3 id="editorTitle">Loading document...</h3>
+      <span id="editorSubtitle"></span>
+    </div>
+    <span class="editor-badge editor-badge-id" id="editorDocId"></span>
+    <span class="editor-badge editor-badge-version" id="editorVersion"></span>
+    <span class="editor-badge editor-badge-modified" id="editorModified" style="display:none;">● MODIFIED</span>
+    <div class="editor-topbar-actions">
+      <button class="btn-editor-close" onclick="closeEditor()">✕ Close</button>
+      <button class="btn-editor-save" id="editorSaveBtn" onclick="saveEditorChanges()" disabled>💾 Save Changes</button>
+    </div>
+  </div>
+  <div class="editor-body" id="editorBody">
+    <div class="editor-loading" id="editorLoading">
+      <div class="spinner"></div>
+      <div>Converting document for editing...</div>
+    </div>
+    <div class="editor-container" id="editorContainer" style="display:none;">
+      <div class="editor-info-strip">
+        ℹ️ You are editing a converted view of this document. Text changes will be saved as a new version. Complex formatting (headers, footers, ToC) is preserved in the original — this editor is for content corrections and updates.
+      </div>
+      <div id="editorQuill"></div>
+      <div class="editor-save-note" id="editorSaveNote" style="display:none;">
+        💡 You have unsaved changes. Click <strong>Save Changes</strong> to create a new version, or <strong>Close</strong> to discard.
+      </div>
+    </div>
+    <div class="editor-unsupported" id="editorUnsupported" style="display:none;">
+      <div class="icon">📄</div>
+      <h4>This file format cannot be edited in-browser</h4>
+      <p>The built-in editor supports <strong>.docx</strong> and <strong>.doc</strong> files. For .pdf, .xlsx, and other formats, please download the file, edit externally, and re-upload.</p>
+      <button class="btn btn-primary" onclick="downloadFile(currentEditorDocId); closeEditor();">⬇ Download File Instead</button>
+    </div>
+  </div>
+</div>
+
+<!-- CDN Libraries with fallback -->
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+<script>
+// Fallback: try alternate CDN if primary failed
+(function() {
+  function loadScript(url) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  async function ensureLibs() {
+    if (typeof mammoth === 'undefined') {
+      try { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'); }
+      catch(e) { console.warn('Mammoth fallback also failed'); }
+    }
+    if (typeof Quill === 'undefined') {
+      try { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js'); }
+      catch(e) { console.warn('Quill fallback also failed'); }
+    }
+  }
+  ensureLibs();
+})();
+</script>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// INDEXEDDB — Persistent file storage
+// ═══════════════════════════════════════════════════════
+const DB_NAME = 'farillio-isms-files';
+const DB_VERSION = 1;
+const STORE_NAME = 'documents';
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => resolve(req.result);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: 'docId' });
+      }
+    };
+  });
+}
+
+async function storeFile(docId, file) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      store.put({
+        docId,
+        fileName: file.name,
+        fileType: file.type,
+        fileSize: file.size,
+        data: reader.result,
+        uploadedAt: new Date().toISOString()
+      });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+async function getFile(docId) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.get(docId);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteFile(docId) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    store.delete(docId);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getAllFileMetadata() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.getAll();
+    req.onsuccess = () => {
+      resolve(req.result.map(r => ({
+        docId: r.docId,
+        fileName: r.fileName,
+        fileType: r.fileType,
+        fileSize: r.fileSize,
+        uploadedAt: r.uploadedAt
+      })));
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function downloadFile(docId) {
+  getFile(docId).then(record => {
+    if (!record) { alert('No file found for this document.'); return; }
+    const blob = new Blob([record.data], { type: record.fileType || 'application/octet-stream' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = record.fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+}
+
+// Global cache of file metadata for sync rendering
+let fileMetadataCache = {};
+async function refreshFileCache() {
+  try {
+    const all = await getAllFileMetadata();
+    fileMetadataCache = {};
+    all.forEach(f => { fileMetadataCache[f.docId] = f; });
+  } catch(e) { console.warn('File cache refresh failed:', e); }
+}
+
+// ═══════════════════════════════════════════════════════
+// DOCUMENT EDITOR — In-browser .docx editing
+// ═══════════════════════════════════════════════════════
+let currentEditorDocId = null;
+let quillEditor = null;
+let originalEditorHtml = '';
+let editorInitialized = false;
+
+function loadScriptAsync(url) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${url}"]`);
+    if (existing) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = url;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+function loadCSSAsync(url) {
+  return new Promise((resolve) => {
+    const existing = document.querySelector(`link[href="${url}"]`);
+    if (existing) { resolve(); return; }
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    link.onload = resolve;
+    link.onerror = resolve; // CSS failure non-fatal
+    document.head.appendChild(link);
+  });
+}
+
+async function ensureEditorLibraries() {
+  const cdns = [
+    { base: 'https://cdn.jsdelivr.net/npm' },
+    { base: 'https://cdnjs.cloudflare.com/ajax/libs' },
+    { base: 'https://unpkg.com' },
+  ];
+
+  // Try to load Mammoth
+  if (typeof mammoth === 'undefined') {
+    const mammothUrls = [
+      'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+      'https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js',
+    ];
+    let loaded = false;
+    for (const url of mammothUrls) {
+      try { await loadScriptAsync(url); if (typeof mammoth !== 'undefined') { loaded = true; break; } } catch(e) {}
+    }
+    if (!loaded) throw new Error('Failed to load Mammoth.js');
+  }
+
+  // Try to load Quill
+  if (typeof Quill === 'undefined') {
+    const quillUrls = [
+      'https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js',
+      'https://unpkg.com/quill@1.3.7/dist/quill.min.js',
+    ];
+    // Also ensure CSS
+    await loadCSSAsync('https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css');
+
+    let loaded = false;
+    for (const url of quillUrls) {
+      try { await loadScriptAsync(url); if (typeof Quill !== 'undefined') { loaded = true; break; } } catch(e) {}
+    }
+    if (!loaded) throw new Error('Failed to load Quill.js');
+  }
+}
+
+function isEditableFormat(fileName) {
+  if (!fileName) return false;
+  const ext = fileName.split('.').pop().toLowerCase();
+  return ext === 'docx' || ext === 'doc';
+}
+
+async function openDocumentEditor(docId) {
+  const doc = DOCS.find(d => d.id === docId);
+  const fileMeta = fileMetadataCache[docId];
+  if (!doc || !fileMeta) return;
+
+  currentEditorDocId = docId;
+  const overlay = document.getElementById('editorOverlay');
+  overlay.classList.add('open');
+
+  // Set header info
+  document.getElementById('editorTitle').textContent = doc.title;
+  document.getElementById('editorSubtitle').textContent = `${doc.type} · ${doc.clause} · ${doc.folder}`;
+  document.getElementById('editorDocId').textContent = doc.id;
+  document.getElementById('editorVersion').textContent = `v${doc.version}`;
+  document.getElementById('editorModified').style.display = 'none';
+  document.getElementById('editorSaveBtn').disabled = true;
+  document.getElementById('editorSaveNote').style.display = 'none';
+
+  // Show loading
+  document.getElementById('editorLoading').style.display = 'flex';
+  document.getElementById('editorContainer').style.display = 'none';
+  document.getElementById('editorUnsupported').style.display = 'none';
+
+  // Check if editable format
+  if (!isEditableFormat(fileMeta.fileName)) {
+    document.getElementById('editorLoading').style.display = 'none';
+    document.getElementById('editorUnsupported').style.display = 'flex';
+    return;
+  }
+
+  // Ensure libraries are loaded (dynamic load if CDN blocked at page level)
+  try {
+    await ensureEditorLibraries();
+  } catch(libErr) {
+    document.getElementById('editorLoading').style.display = 'none';
+    document.getElementById('editorUnsupported').style.display = 'flex';
+    document.getElementById('editorUnsupported').querySelector('h4').textContent = 'Editor libraries could not load';
+    document.getElementById('editorUnsupported').querySelector('p').textContent = 'The editor requires an internet connection to load Mammoth.js and Quill.js. Please check your connection and try again.';
+    return;
+  }
+
+  try {
+    // Load file from IndexedDB
+    const record = await getFile(docId);
+    if (!record) throw new Error('File not found in storage');
+
+    // Convert .docx to HTML via Mammoth
+    if (typeof mammoth === 'undefined') {
+      throw new Error('Document converter library failed to load. Please check your internet connection and refresh the page.');
+    }
+    const arrayBuffer = record.data;
+    const result = await mammoth.convertToHtml(
+      { arrayBuffer: arrayBuffer },
+      {
+        styleMap: [
+          "p[style-name='Heading 1'] => h1:fresh",
+          "p[style-name='Heading 2'] => h2:fresh",
+          "p[style-name='Heading 3'] => h3:fresh",
+          "p[style-name='Title'] => h1.doc-title:fresh",
+        ]
+      }
+    );
+
+    const html = result.value;
+    const warnings = result.messages.filter(m => m.type === 'warning');
+    if (warnings.length > 0) {
+      console.log('Mammoth warnings:', warnings.map(w => w.message));
+    }
+
+    // Show editor
+    document.getElementById('editorLoading').style.display = 'none';
+    document.getElementById('editorContainer').style.display = 'flex';
+
+    // Check libraries loaded
+    if (typeof Quill === 'undefined') {
+      throw new Error('Editor library failed to load. Please check your internet connection and refresh the page.');
+    }
+
+    // Initialize or reset Quill
+    const editorDiv = document.getElementById('editorQuill');
+    editorDiv.innerHTML = '';
+
+    if (quillEditor) {
+      quillEditor = null;
+    }
+
+    quillEditor = new Quill('#editorQuill', {
+      theme: 'snow',
+      modules: {
+        toolbar: [
+          [{ 'header': [1, 2, 3, false] }],
+          ['bold', 'italic', 'underline', 'strike'],
+          [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+          [{ 'indent': '-1' }, { 'indent': '+1' }],
+          ['blockquote'],
+          [{ 'color': [] }, { 'background': [] }],
+          ['link'],
+          ['clean']
+        ]
+      },
+      placeholder: 'Document content will appear here...'
+    });
+
+    // Set content — Quill 1.x clipboard.convert takes a string
+    const delta = quillEditor.clipboard.convert(html);
+    quillEditor.setContents(delta, 'silent');
+    originalEditorHtml = quillEditor.root.innerHTML;
+
+    // Track changes
+    quillEditor.on('text-change', () => {
+      const currentHtml = quillEditor.root.innerHTML;
+      const isModified = currentHtml !== originalEditorHtml;
+      document.getElementById('editorModified').style.display = isModified ? 'inline' : 'none';
+      document.getElementById('editorSaveBtn').disabled = !isModified;
+      document.getElementById('editorSaveNote').style.display = isModified ? 'block' : 'none';
+    });
+
+  } catch(err) {
+    console.error('Editor load failed:', err);
+    document.getElementById('editorLoading').style.display = 'none';
+    document.getElementById('editorUnsupported').style.display = 'flex';
+    document.getElementById('editorUnsupported').querySelector('h4').textContent = 'Failed to load document';
+    document.getElementById('editorUnsupported').querySelector('p').textContent = 'Error: ' + err.message + '. Try downloading and re-uploading the file.';
+  }
+}
+
+async function saveEditorChanges() {
+  if (!currentEditorDocId || !quillEditor) return;
+  const doc = DOCS.find(d => d.id === currentEditorDocId);
+  if (!doc) return;
+
+  const saveBtn = document.getElementById('editorSaveBtn');
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = '⏳ Saving...';
+
+  try {
+    const editedHtml = quillEditor.root.innerHTML;
+
+    // Build Word-compatible HTML document
+    const wordHtml = buildWordHtml(editedHtml, doc);
+
+    // Create blob as .doc (Word-compatible HTML)
+    const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+
+    // Determine new filename
+    const oldMeta = fileMetadataCache[currentEditorDocId];
+    const baseName = oldMeta ? oldMeta.fileName.replace(/\.[^.]+$/, '') : doc.id;
+    const newVersion = incrementVersion(doc.version);
+    const newFileName = `${baseName}_v${newVersion}.doc`;
+
+    // Store as File object
+    const file = new File([blob], newFileName, { type: 'application/msword' });
+
+    // Store in IndexedDB
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.put({
+          docId: currentEditorDocId,
+          fileName: newFileName,
+          fileType: file.type,
+          fileSize: file.size,
+          data: reader.result,
+          uploadedAt: new Date().toISOString()
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      };
+      reader.onerror = () => reject(reader.error);
+      reader.readAsArrayBuffer(file);
+    });
+
+    // Update version
+    const oldVersion = doc.version;
+    doc.version = newVersion;
+
+    // Add version history
+    if (!doc.versionHistory) doc.versionHistory = [];
+    doc.versionHistory.push({
+      v: newVersion,
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      desc: `Content edited in Command Centre (text corrections/updates)`,
+      hasFile: true,
+      editedInBrowser: true
+    });
+
+    // Log
+    addLog('edit', `${currentEditorDocId} — Content edited in-browser, version ${oldVersion} → ${newVersion}`);
+    addLog('version', `${currentEditorDocId} version updated to v${newVersion} (in-browser edit)`);
+
+    // Update tracking
+    originalEditorHtml = editedHtml;
+    document.getElementById('editorModified').style.display = 'none';
+    document.getElementById('editorSaveNote').style.display = 'none';
+    document.getElementById('editorVersion').textContent = `v${newVersion}`;
+    saveBtn.innerHTML = '✓ Saved';
+    saveBtn.disabled = true;
+
+    await refreshFileCache();
+    saveState();
+    renderAll();
+
+    setTimeout(() => { saveBtn.innerHTML = '💾 Save Changes'; }, 2000);
+    showFlash(`${currentEditorDocId} saved — v${newVersion}`);
+
+  } catch(err) {
+    console.error('Save failed:', err);
+    alert('Save failed: ' + err.message);
+    saveBtn.innerHTML = '💾 Save Changes';
+    saveBtn.disabled = false;
+  }
+}
+
+function buildWordHtml(bodyHtml, doc) {
+  return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta name="Generator" content="Farillio ISMS Command Centre">
+<title>${doc.id} — ${doc.title}</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page { size: A4; margin: 2.54cm; }
+  body {
+    font-family: Calibri, 'Poppins', sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+  h1 { font-size: 18pt; font-weight: bold; color: #931602; margin-bottom: 6pt; page-break-after: avoid; }
+  h2 { font-size: 14pt; font-weight: bold; color: #1e293b; margin-bottom: 4pt; page-break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: bold; color: #334155; margin-bottom: 3pt; page-break-after: avoid; }
+  p { margin-bottom: 6pt; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; }
+  td, th { border: 1px solid #cbd5e1; padding: 4pt 8pt; font-size: 10pt; vertical-align: top; }
+  th { background-color: #f1f5f9; font-weight: bold; }
+  ul, ol { margin-left: 18pt; margin-bottom: 6pt; }
+  li { margin-bottom: 3pt; }
+  blockquote { border-left: 3pt solid #931602; padding-left: 12pt; color: #475569; margin: 6pt 0; }
+  .doc-footer {
+    font-size: 9pt;
+    color: #94a3b8;
+    border-top: 1pt solid #e2e8f0;
+    padding-top: 6pt;
+    margin-top: 24pt;
+  }
+</style>
+</head>
+<body>
+${bodyHtml}
+<div class="doc-footer">
+  ${doc.id} — ${doc.title} | Version ${doc.version} | Classification: ${doc.classification || 'Internal'}<br>
+  Edited: ${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })} via Farillio ISMS Command Centre<br>
+  © ${new Date().getFullYear()} Farillio Limited — CONFIDENTIAL
+</div>
+</body>
+</html>`;
+}
+
+function closeEditor() {
+  const currentHtml = quillEditor ? quillEditor.root.innerHTML : '';
+  const isModified = currentHtml !== originalEditorHtml && currentHtml !== '';
+
+  if (isModified) {
+    const overlay = document.createElement('div');
+    overlay.className = 'confirm-overlay';
+    overlay.innerHTML = `
+      <div class="confirm-box">
+        <h4>Unsaved Changes</h4>
+        <p>You have unsaved edits to this document. Closing will discard all changes.</p>
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" style="color:var(--slate-600);border-color:var(--slate-200);background:white;" onclick="this.closest('.confirm-overlay').remove()">Keep Editing</button>
+          <button class="btn btn-danger" onclick="this.closest('.confirm-overlay').remove(); forceCloseEditor();">Discard & Close</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  } else {
+    forceCloseEditor();
+  }
+}
+
+function forceCloseEditor() {
+  document.getElementById('editorOverlay').classList.remove('open');
+  currentEditorDocId = null;
+  if (quillEditor) {
+    quillEditor.off('text-change');
+    quillEditor = null;
+  }
+  originalEditorHtml = '';
+  document.getElementById('editorQuill').innerHTML = '';
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  // Ctrl+S / Cmd+S to save in editor
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    if (document.getElementById('editorOverlay').classList.contains('open')) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('editorSaveBtn');
+      if (!saveBtn.disabled) saveEditorChanges();
+    }
+  }
+  // Escape to close editor
+  if (e.key === 'Escape') {
+    if (document.getElementById('editorOverlay').classList.contains('open')) {
+      e.preventDefault();
+      closeEditor();
+    }
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+// COMPLETE DOCUMENT DATABASE
+// ═══════════════════════════════════════════════════════
+
+const DOCS = [
+  // PHASE 1 — Foundation
+  { id:"RM4", title:"Organisational Context Document", type:"Document", clause:"4.1", folder:"02 – Context & Stakeholders", owner:"ISMS Manager", phase:1, step:1, status:"done", version:"2.0", classification:"Internal", deps:[], unlocks:["ISMS-006","ISMS-001"], note:"Pre-existing. Needs IS context upgrade to v3.0.", versionHistory:[{v:"1.0",date:"2023",desc:"Initial creation"},{v:"2.0",date:"Jun 2024",desc:"ISO 31000 alignment"}] },
+  { id:"ISMS-006", title:"Interested Parties Register", type:"Register", clause:"4.2", folder:"02 – Context & Stakeholders", owner:"ISMS Manager", phase:1, step:2, status:"done", version:"1.0", classification:"Internal", deps:["RM4"], unlocks:["ISMS-001"], note:"Maps all interested parties and their IS requirements", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build per Clause 4.2"}] },
+  { id:"ISMS-001", title:"ISMS Scope Statement", type:"Policy", clause:"4.3", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:1, step:3, status:"done", version:"1.1", classification:"Internal", deps:["RM4","ISMS-006"], unlocks:["ISMS-002","ISMS-008","ISMS-003"], note:"Defines ISMS boundaries — everything else references this", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build per Clause 4.3"},{v:"1.1",date:"Feb 2026",desc:"Peer review rebuild — cross-reference updates, Annex A exclusion refinements"}] },
+  { id:"ISMS-002", title:"Information Security Policy", type:"Policy", clause:"5.2", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:1, step:4, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-001"], unlocks:["ISMS-010","ISMS-003"], note:"Top-level policy — all other policies cascade from this", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build per Clause 5.2"},{v:"1.1",date:"Feb 2026",desc:"Peer review rebuild — AI governance, RACI fixes"}] },
+  { id:"ISMS-008", title:"Risk Assessment Methodology", type:"Procedure", clause:"6.1.1, 6.1.2, 6.1.3, 8.2, 8.3", folder:"03 – Risk Management", owner:"ISMS Manager", phase:1, step:5, status:"done", version:"1.0", classification:"Internal", deps:["ISMS-001"], unlocks:["RR-SCORE","ISMS-009"], note:"Defines CIA classification and acceptance criteria", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build — 5×5 matrix, CIA impact definitions, acceptance thresholds"}] },
+  { id:"ISMS-010", title:"IS Roles, Responsibilities & RACI", type:"Document", clause:"5.3, A.5.2–A.5.4", folder:"04 – People & Competence", owner:"ISMS Manager", phase:1, step:6, status:"done", version:"1.0", classification:"Internal", deps:["ISMS-002"], unlocks:["RR-SCORE","RTP-001"], note:"Defines who owns what — needed before assigning owners", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build — all ISMS roles, RACI for 15 activities. Peer-reviewed."}] },
+
+  // PHASE 2 — Risk & Controls Core
+  { id:"RR-SCORE", title:"Risk Register — Complete Scoring", type:"Register", clause:"8.2", folder:"03 – Risk Management", owner:"Dept Heads", phase:2, step:7, status:"progress", version:"2.1", classification:"Confidential", deps:["ISMS-008","ISMS-010"], unlocks:["RTP-001","ISMS-009"], note:"42 risks (ISR-001–ISR-042). Tech & Product scoring pending.", isWorkshop:true, versionHistory:[{v:"1.0",date:"Jan 2026",desc:"Initial risk identification — 112 risks"},{v:"2.0",date:"Feb 2026",desc:"Consolidated to 42 primary risks with CIA scoring"},{v:"2.1",date:"Feb 2026",desc:"Risk treatment mapping added"}] },
+  { id:"ISMS-003", title:"Information Security Objectives", type:"Policy", clause:"6.2", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:2, step:8, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-001","ISMS-002"], unlocks:["ISMS-029"], note:"Measurable objectives with KPIs and timelines", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build — 11 objectives per Clause 6.2"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 16 findings resolved, KPI baselines added"}] },
+  { id:"ISMS-009", title:"Statement of Applicability (SoA)", type:"Document", clause:"6.1.3(d)", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:2, step:9, status:"done", version:"1.1", classification:"Confidential", deps:["ISMS-008"], unlocks:["ISMS-016","PHASE3"], note:"Maps all 93 Annex A controls. Companion: ISMS009_Annex_A_Control_Assessment_v2.0.xlsx", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"All 93 controls assessed"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 11 findings resolved, control owners added"}] },
+  { id:"RTP-001", title:"Risk Treatment Plan", type:"Plan", clause:"6.1.3, 8.3", folder:"03 – Risk Management", owner:"ISMS Manager", phase:2, step:10, status:"done", version:"2.1", classification:"Internal", deps:["RR-SCORE","ISMS-010"], unlocks:["PHASE3"], note:"All 42 risks mapped to Annex A controls with treatment actions", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial draft with placeholder fields"},{v:"2.0",date:"Feb 2026",desc:"Full rebuild — 42 risks mapped to controls"},{v:"2.1",date:"Feb 2026",desc:"Treatment actions, owners, and timelines finalised"}] },
+  { id:"ISMS-016", title:"Information Classification Policy", type:"Policy", clause:"A.5.12, A.5.13", folder:"05 – Policies > Org Controls (A.5)", owner:"ISMS Manager", phase:2, step:11, status:"done", version:"1.0", classification:"Confidential", deps:["ISMS-009"], unlocks:["ISMS-014","ISMS-015","ISMS-017","ISMS-027"], note:"Force multiplier — almost every Phase 3 policy references this", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build — 4-tier classification (Public, Internal, Confidential, Restricted)"}] },
+
+  // PHASE 3 — Policies & Procedures
+  { id:"ISMS-015", title:"Access Control Policy", type:"Policy", clause:"A.5.15–A.5.18, A.7.9, A.8.1–A.8.5", folder:"05 – Policies > Tech Controls (A.8)", owner:"CTO", phase:3, step:12, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-016"], unlocks:["ISMS-027","ISMS-024","ISMS-025","ISMS-026"], note:"Access rules, identity management, MFA, least privilege", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 15 findings resolved, AI system access controls added"}] },
+  { id:"ISMS-014", title:"Acceptable Use Policy", type:"Policy", clause:"A.5.10, A.7.7", folder:"05 – Policies > Org Controls (A.5)", owner:"ISMS Manager", phase:3, step:13, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-016"], unlocks:["ISMS-012","ISMS-022"], note:"What staff can/cannot do with information assets", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 12 findings resolved, AI acceptable use added"}] },
+  { id:"ISMS-020", title:"Secure Development Policy", type:"Policy", clause:"A.8.25–A.8.28", folder:"05 – Policies > Tech Controls (A.8)", owner:"CTO", phase:3, step:14, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-016","ISMS-015"], unlocks:[], note:"SDLC security, code review, testing, AI model governance", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial draft — A.8.25–A.8.33 implementation"},{v:"1.1",date:"Feb 2026",desc:"Production-ready — all peer review findings resolved"}] },
+  { id:"ISMS-018", title:"Incident Management Procedure", type:"Procedure", clause:"A.5.24–A.5.28, A.6.8", folder:"05 – Policies > Org Controls (A.5)", owner:"ISMS Manager / CTO", phase:3, step:15, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-016"], unlocks:[], note:"Wraps around CIRP-001 with broader IS incident handling", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 8 findings resolved, severity matrix aligned"}] },
+  { id:"ISMS-017", title:"Supplier Security Policy", type:"Policy", clause:"A.5.19–A.5.23", folder:"05 – Policies > Org Controls (A.5)", owner:"ISMS Manager", phase:3, step:16, status:"done", version:"1.0", classification:"Internal", deps:["ISMS-016"], unlocks:["ISMS-028"], note:"Supplier assessment, monitoring, cloud service security", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build — supplier risk tiering, cloud shared responsibility. Peer-reviewed."}] },
+  { id:"ISMS-021", title:"Data Protection & Privacy Policy", type:"Policy", clause:"A.5.34", folder:"05 – Policies > Org Controls (A.5)", owner:"Compliance / ISMS Manager", phase:3, step:17, status:"done", version:"1.1", classification:"Confidential", deps:["ISMS-016"], unlocks:[], note:"UK GDPR alignment, PIA process, AI data governance", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — DPIA process, AI training data, cross-border transfers"}] },
+  { id:"ISMS-023", title:"Asset Management Procedure", type:"Procedure", clause:"A.5.9–A.5.11", folder:"05 – Policies > Org Controls (A.5)", owner:"CTO", phase:3, step:18, status:"todo", version:"—", classification:"Internal", deps:["ISMS-016"], unlocks:["ISMS-027"], note:"Asset inventory, ownership, return procedures" },
+  { id:"ISMS-019", title:"Business Continuity & DR Plan", type:"Plan", clause:"A.5.29–A.5.30", folder:"05 – Policies > Org Controls (A.5)", owner:"CTO", phase:3, step:19, status:"todo", version:"—", classification:"Confidential", deps:["ISMS-016"], unlocks:[], note:"BC/DR integrated within ISMS — not separate ISO 22301" },
+  { id:"ISMS-024", title:"Cryptography & Key Management", type:"Policy", clause:"A.8.24", folder:"05 – Policies > Tech Controls (A.8)", owner:"CTO", phase:3, step:20, status:"todo", version:"—", classification:"Internal", deps:["ISMS-015"], unlocks:[], note:"Encryption standards, key lifecycle" },
+  { id:"ISMS-025", title:"Vulnerability Management Procedure", type:"Procedure", clause:"A.8.8", folder:"05 – Policies > Tech Controls (A.8)", owner:"CTO", phase:3, step:21, status:"todo", version:"—", classification:"Internal", deps:["ISMS-015"], unlocks:[], note:"Scanning, patching, remediation — quarterly cycle" },
+  { id:"ISMS-026", title:"Logging & Monitoring Policy", type:"Policy", clause:"A.8.15–A.8.16", folder:"05 – Policies > Tech Controls (A.8)", owner:"CTO", phase:3, step:22, status:"todo", version:"—", classification:"Internal", deps:["ISMS-015"], unlocks:[], note:"Log management, monitoring, event correlation" },
+  { id:"ISMS-022", title:"Remote Working Security Policy", type:"Policy", clause:"A.6.7", folder:"05 – Policies > People Controls (A.6)", owner:"ISMS Manager", phase:3, step:23, status:"todo", version:"—", classification:"Internal", deps:["ISMS-014","ISMS-015"], unlocks:[], note:"Security measures for remote/distributed workforce" },
+  { id:"ISMS-027", title:"Information Asset Inventory", type:"Register", clause:"A.5.9", folder:"06 – Ops > Asset Records", owner:"CTO", phase:3, step:24, status:"todo", version:"—", classification:"Confidential", deps:["ISMS-016","ISMS-023"], unlocks:[], note:"Live asset register with owners and classification" },
+  { id:"ISMS-028", title:"Supplier Register & Assessments", type:"Register", clause:"A.5.19", folder:"06 – Ops > Supplier Records", owner:"ISMS Manager", phase:3, step:25, status:"todo", version:"—", classification:"Confidential", deps:["ISMS-017"], unlocks:[], note:"Supplier risk assessments and monitoring records" },
+  { id:"ISMS-011", title:"Competence Framework", type:"Document", clause:"7.2", folder:"04 – People & Competence", owner:"ISMS Manager", phase:3, step:26, status:"todo", version:"—", classification:"Internal", deps:["ISMS-010"], unlocks:["ISMS-012"], note:"Competence requirements, evaluation methods" },
+  { id:"ISMS-012", title:"IS Awareness & Training Programme", type:"Programme", clause:"7.3, A.6.3", folder:"04 – People & Competence", owner:"ISMS Manager", phase:3, step:27, status:"todo", version:"—", classification:"Internal", deps:["ISMS-011","ISMS-014"], unlocks:["ISMS-013"], note:"Delivery schedule and effectiveness measures" },
+  { id:"ISMS-013", title:"Training Records Log", type:"Register", clause:"7.2", folder:"04 – People & Competence", owner:"ISMS Manager", phase:3, step:28, status:"todo", version:"—", classification:"Internal", deps:["ISMS-012"], unlocks:[], note:"Template — evidence of training completion per employee" },
+  { id:"ISMS-007", title:"Regulatory Obligations Register", type:"Register", clause:"4.2, A.5.31", folder:"02 – Context & Stakeholders", owner:"Compliance", phase:3, step:29, status:"todo", version:"—", classification:"Confidential", deps:["ISMS-006"], unlocks:[], note:"Legal, regulatory, and contractual obligations register" },
+  { id:"ISMS-004", title:"ISMS Process Map", type:"Document", clause:"4.4", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:3, step:30, status:"done", version:"1.1", classification:"Confidential", deps:["ISMS-001"], unlocks:[], note:"Visual map of 14 ISMS processes with PDCA alignment", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 12 findings resolved, ISO 42001 processes added"}] },
+  { id:"ISMS-005", title:"ISMS Change Management Procedure", type:"Procedure", clause:"6.3", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:3, step:31, status:"done", version:"1.1", classification:"Internal", deps:["ISMS-001"], unlocks:[], note:"How planned changes to the ISMS are managed", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 7 findings resolved, emergency change process added"}] },
+  { id:"ISMS-030", title:"IS Communication Plan", type:"Plan", clause:"7.4", folder:"07 – Performance", owner:"ISMS Manager", phase:3, step:32, status:"todo", version:"—", classification:"Internal", deps:["ISMS-010"], unlocks:[], note:"What, when, with whom, how to communicate about IS" },
+
+  // PHASE 4 — Assurance
+  { id:"ISMS-029", title:"IS Metrics & KPI Dashboard", type:"Report", clause:"9.1", folder:"07 – Performance", owner:"ISMS Manager", phase:4, step:33, status:"todo", version:"—", classification:"Internal", deps:["ISMS-003"], unlocks:["ISMS-031"], note:"Performance indicators — measures whether objectives are being met" },
+  { id:"ISMS-031", title:"Internal Audit Programme", type:"Programme", clause:"9.2", folder:"08 – Internal Audit", owner:"ISMS Manager", phase:4, step:34, status:"done", version:"1.1", classification:"Confidential", deps:["ISMS-029"], unlocks:["ISMS-032"], note:"3-year rolling audit schedule covering all clauses and Annex A controls", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 1 Critical, 2 Major resolved, 3-year cycle"}] },
+  { id:"ISMS-032", title:"Internal Audit Procedure", type:"Procedure", clause:"9.2", folder:"08 – Internal Audit", owner:"ISMS Manager", phase:4, step:35, status:"done", version:"1.2", classification:"Confidential", deps:["ISMS-031"], unlocks:[], note:"Methodology, independence requirements, reporting format", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review"},{v:"1.2",date:"Feb 2026",desc:"Certification audit coordination, ISO 42001 AI quality"}] },
+  { id:"ISMS-033", title:"Management Review Procedure", type:"Procedure", clause:"9.3", folder:"09 – Management Review", owner:"ISMS Manager", phase:4, step:36, status:"done", version:"1.1", classification:"Confidential", deps:["ISMS-029"], unlocks:[], note:"Agenda template, required inputs/outputs per Clause 9.3", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 10 findings resolved, 11 mandatory inputs"}] },
+  { id:"ISMS-034", title:"Nonconformity & Corrective Action Procedure", type:"Procedure", clause:"10.2", folder:"10 – Improvement", owner:"ISMS Manager", phase:4, step:37, status:"done", version:"1.1", classification:"Confidential", deps:["ISMS-032"], unlocks:["ISMS-035"], note:"NCR process, root cause analysis, 5-Why methodology", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 7 findings resolved, severity classification"}] },
+
+  // PHASE 5 — Final Pieces
+  { id:"ISMS-035", title:"Continual Improvement Log", type:"Register", clause:"10.1", folder:"10 – Improvement", owner:"ISMS Manager", phase:5, step:38, status:"todo", version:"—", classification:"Internal", deps:["ISMS-034"], unlocks:[], note:"Improvement opportunities, actions, outcomes — living document" },
+  { id:"ISMS-036", title:"Document Management Procedure", type:"Procedure", clause:"7.5", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:5, step:39, status:"done", version:"1.1", classification:"Internal", deps:[], unlocks:[], note:"Creation, approval, distribution, storage, disposal", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial build"},{v:"1.1",date:"Feb 2026",desc:"Peer review — 7-stage lifecycle, archival architecture, emergency approval"}] },
+
+  // Pre-existing / Supporting Documents
+  { id:"RM01", title:"Risk Management Policy", type:"Policy", clause:"6.1, 5.2", folder:"03 – Risk Management", owner:"RMT", phase:1, step:0, status:"done", version:"2.0", classification:"Internal", deps:[], unlocks:[], note:"ISO 31000-aligned; pre-existing (Jun 2024)", versionHistory:[{v:"1.0",date:"2023",desc:"Initial creation"},{v:"2.0",date:"Jun 2024",desc:"ISO 31000:2018 alignment"}] },
+  { id:"RM02", title:"Risk Management Framework", type:"Framework", clause:"6.1", folder:"03 – Risk Management", owner:"RMT", phase:1, step:0, status:"done", version:"2.0", classification:"Internal", deps:[], unlocks:[], note:"Pre-existing — review overdue", versionHistory:[{v:"1.0",date:"2023",desc:"Initial creation"},{v:"2.0",date:"Oct 2023",desc:"Framework update"}] },
+  { id:"RM3", title:"Risk Appetite Statement", type:"Policy", clause:"6.1.2", folder:"03 – Risk Management", owner:"RMT", phase:1, step:0, status:"done", version:"2.0", classification:"Internal", deps:[], unlocks:[], note:"IS risk appetite: Low", versionHistory:[{v:"1.0",date:"2023",desc:"Initial creation"},{v:"2.0",date:"Jun 2024",desc:"IS appetite defined as Low"}] },
+  { id:"RC-001", title:"Risks and Controls Register", type:"Document", clause:"6.1.3", folder:"03 – Risk Management", owner:"RMT", phase:2, step:0, status:"done", version:"2.0", classification:"Confidential", deps:[], unlocks:[], note:"Pre-existing comprehensive control mapping", versionHistory:[{v:"2.0",date:"2024",desc:"Comprehensive control mapping"}] },
+  { id:"CIRP-001", title:"Cyber Incident Response Plan", type:"Plan", clause:"A.5.24–A.5.28", folder:"05 – Policies > Org Controls (A.5)", owner:"CTO", phase:3, step:0, status:"done", version:"4.0", classification:"Confidential", deps:[], unlocks:[], note:"NIST CSF 2.0 aligned; AI/ML playbooks; cloud procedures", versionHistory:[{v:"4.0",date:"2025",desc:"NIST CSF 2.0 alignment, AI/ML playbooks"}] },
+  { id:"AI-001", title:"Farillio AI Policy", type:"Policy", clause:"ISO 42001, A.5.1", folder:"05 – Policies > Org Controls (A.5)", owner:"AI Governance Committee", phase:3, step:0, status:"done", version:"1.0", classification:"Internal", deps:[], unlocks:[], note:"ISO/IEC 42001-aligned AI Management System policy", versionHistory:[{v:"1.0",date:"2025",desc:"ISO 42001 alignment — AI governance, bias detection, model lifecycle"}] },
+  { id:"ISMS-000", title:"ISMS Master Document Register", type:"Register", clause:"7.5", folder:"00 – ISMS Master Register", owner:"ISMS Manager", phase:5, step:0, status:"done", version:"1.0", classification:"Internal", deps:[], unlocks:[], note:"Central register — Excel workbook", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial creation — 46 documents registered"}] },
+  { id:"ISMS-IDX", title:"Document Filing Reference Index", type:"Reference", clause:"7.5", folder:"00 – ISMS Master Register", owner:"ISMS Manager", phase:5, step:0, status:"done", version:"1.0", classification:"Internal", deps:[], unlocks:[], note:"Definitive mapping of all documents to SharePoint folders", versionHistory:[{v:"1.0",date:"Feb 2026",desc:"Initial release — full mapping of 46 documents"}] },
+  { id:"ISMS-009-XL", title:"Annex A Control Assessment (SoA Companion)", type:"Spreadsheet", clause:"6.1.3(d)", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:2, step:0, status:"done", version:"2.0", classification:"Confidential", deps:[], unlocks:[], note:"Excel companion to ISMS-009 SoA — detailed control assessment", versionHistory:[{v:"1.1",date:"Feb 2026",desc:"Initial assessment"},{v:"2.0",date:"Feb 2026",desc:"Full control assessment with status tracking"}] },
+  { id:"RR-ID", title:"Risk Identification Register", type:"Register", clause:"6.1.2, 8.2", folder:"03 – Risk Management", owner:"ISMS Manager", phase:2, step:0, status:"done", version:"1.0", classification:"Confidential", deps:[], unlocks:[], note:"Original 112-risk identification. Consolidated into RR-001 v2.x.", versionHistory:[{v:"1.0",date:"Jan 2026",desc:"Initial risk identification — 112 risks"}] },
+  { id:"ISO-42001-FW", title:"ISO/IEC 42001 Framework Reference", type:"Reference", clause:"ISO 42001", folder:"01 – ISMS Governance", owner:"ISMS Manager", phase:0, step:0, status:"done", version:"1.0", classification:"Internal", deps:[], unlocks:[], note:"Internal reference mapping ISO 42001 clauses", versionHistory:[{v:"1.0",date:"2025",desc:"Framework reference document"}] },
+  { id:"RTP-v1", title:"Risk Treatment Plan (Original Template)", type:"Plan", clause:"6.1.3, 8.3", folder:"03 – Risk Management", owner:"ISMS Manager", phase:0, step:0, status:"done", version:"1.0", classification:"Internal", deps:[], unlocks:[], note:"Superseded by RTP-001 v2.1. Retained for audit trail.", versionHistory:[{v:"1.0",date:"2024",desc:"Initial template. Superseded by RTP-001 v2.1."}] },
+];
+
+const PHASES = [
+  { num:1, title:"Foundation", desc:"Context, scope, policy, methodology, roles — build these first", cls:"phase-1" },
+  { num:2, title:"Risk & Controls Core", desc:"Risk scoring, SoA, treatment plan, and classification scheme", cls:"phase-2" },
+  { num:3, title:"Policies, Procedures & Registers", desc:"Building out controls — order guided by SoA priorities and dependencies", cls:"phase-3" },
+  { num:4, title:"Assurance & Governance", desc:"Proving the ISMS works — metrics, audit, management review, NCR", cls:"phase-4" },
+  { num:5, title:"Final Pieces & Support", desc:"Document management, continual improvement, and supporting artefacts", cls:"phase-5" },
+];
+
+const CERTIFICATION_STAGES = [
+  { stage:"1", title:"ISMS Implementation (Current)", timeline:"Q1–Q3 2026", status:"current",
+    desc:"Build all ISMS documentation, implement controls, train personnel, and establish operational evidence. Complete all 5 phases of the document build roadmap.",
+    checks:["All 46 ISMS documents created and approved","Risk register fully scored with department workshops","Statement of Applicability complete with justifications","Risk Treatment Plan with owners and timelines","Information classification scheme applied to assets","All personnel complete IS awareness training","At least 3 months of operational evidence collected","AI governance controls implemented per ISO 42001"] },
+  { stage:"2", title:"Internal Audit Cycle", timeline:"Q3 2026", status:"future",
+    desc:"Complete at least one full internal audit cycle covering all mandatory clauses (4–10) and sampled Annex A controls per ISMS-031 audit programme. Resolve all Major nonconformities before Stage 1.",
+    checks:["Internal audit programme (ISMS-031) approved","Internal audits conducted per ISMS-032 procedure","All Major NCs resolved with evidence of corrective action","Minor NCs tracked with improvement plans","Audit reports filed in 08 – Internal Audit folder","Audit findings feed into continual improvement log"] },
+  { stage:"3", title:"Management Review", timeline:"Q3 2026", status:"future",
+    desc:"Conduct at least one management review per ISMS-033 covering all 11 mandatory inputs from Clause 9.3. CEO attendance required. Outputs documented and actioned.",
+    checks:["Management review conducted with CEO attendance","All 11 mandatory inputs reviewed per ISMS-033","Review outputs documented with action items","Resource requirements addressed","IS objectives reviewed and updated if needed","Management review minutes filed in 09 – Management Review"] },
+  { stage:"4", title:"Stage 1 Audit — Documentation Review", timeline:"H2 2026 (Target)", status:"future",
+    desc:"External certification body reviews ISMS documentation for completeness and adequacy. Assesses readiness for Stage 2.",
+    checks:["UKAS-accredited certification body selected","All ISMS documents current and cross-referenced","ISMS Master Document Register as navigation aid","Statement of Applicability (ISMS-009) complete and accurate","Internal audit cycle completed with all Major NCs resolved","Management review completed with documented outputs","ISMS scope clearly defined and appropriate","Risk assessment methodology documented and applied","Document Filing Reference Index (ISMS-IDX) current","Stage 1 Improvement Requests addressed before Stage 2"] },
+  { stage:"5", title:"Stage 2 Audit — Certification Audit", timeline:"Late 2026 / Early 2027", status:"future",
+    desc:"Comprehensive assessment of ISMS implementation and effectiveness. Evidence gathering through interviews, observation, and record review.",
+    checks:["Stage 1 Improvement Requests resolved","Evidence packs prepared for each audit theme","All evidence accessible and organised in SharePoint","Auditees briefed on certification audit process","ISMS Manager designated as certification body liaison","Operational evidence demonstrates controls are effective","Personnel can demonstrate awareness of IS responsibilities","Corrective actions from Stage 1 implemented and verified","No open Major nonconformities"] },
+  { stage:"6", title:"Certification Decision", timeline:"2027", status:"future",
+    desc:"Certification body reviews Stage 2 findings and makes formal certification decision. If approved, ISO 27001:2022 certificate issued, valid for 3 years.",
+    checks:["Stage 2 audit report reviewed by certification body","Any remaining Minor NCs have corrective action plans","Certification recommendation approved","ISO 27001:2022 certificate received","Certificate scope matches ISMS-001 scope statement","Certificate communicated to interested parties"] },
+  { stage:"7", title:"Surveillance & Recertification", timeline:"Years 1–3 post-certification", status:"future",
+    desc:"Annual surveillance audits in Years 1 and 2 to verify continued compliance. Full recertification audit in Year 3.",
+    checks:["Year 1 surveillance audit completed","Year 2 surveillance audit completed","Continual improvement evidence maintained","ISMS documents kept current with scheduled reviews","Risk assessments repeated annually","Management reviews conducted at planned intervals","Internal audit programme continues","Year 3 recertification audit completed"] },
+];
+
+const FILING_STRUCTURE = [
+  { name:"00 – ISMS Master Register", icon:"📁", desc:"Master register, document management, filing index", docs:["ISMS-000","ISMS-036","ISMS-IDX"] },
+  { name:"01 – ISMS Governance", icon:"📁", desc:"Scope, policy, objectives, process map, change management", docs:["ISMS-001","ISMS-002","ISMS-003","ISMS-004","ISMS-005"] },
+  { name:"02 – Context & Stakeholders", icon:"📁", desc:"Organisational context, interested parties, regulatory obligations", docs:["RM4","ISMS-006","ISMS-007"] },
+  { name:"03 – Risk Management", icon:"📁", desc:"Risk policy, framework, appetite, methodology, register, treatment plan, SoA", docs:["RM01","RM02","RM3","ISMS-008","RR-SCORE","RTP-001","ISMS-009","RC-001"] },
+  { name:"04 – People & Competence", icon:"📁", desc:"Roles/RACI, competence, training programme, training records", docs:["ISMS-010","ISMS-011","ISMS-012","ISMS-013"] },
+  { name:"05 – Policies > Org Controls (A.5)", icon:"📂", desc:"A.5 organisational control policies and procedures", docs:["ISMS-014","ISMS-016","ISMS-017","ISMS-018","CIRP-001","ISMS-019","ISMS-021","ISMS-023","AI-001"] },
+  { name:"05 – Policies > People Controls (A.6)", icon:"📂", desc:"A.6 people control policies", docs:["ISMS-022"] },
+  { name:"05 – Policies > Physical Controls (A.7)", icon:"📂", desc:"A.7 physical controls — limited applicability (remote-first)", docs:[] },
+  { name:"05 – Policies > Tech Controls (A.8)", icon:"📂", desc:"A.8 technological control policies", docs:["ISMS-015","ISMS-020","ISMS-024","ISMS-025","ISMS-026"] },
+  { name:"06 – Operations > Asset Records", icon:"📂", desc:"Live information asset inventory", docs:["ISMS-027"] },
+  { name:"06 – Operations > Supplier Records", icon:"📂", desc:"Supplier assessments and monitoring", docs:["ISMS-028"] },
+  { name:"06 – Operations > Incident Records", icon:"📂", desc:"Security incident reports (BAU evidence)", docs:[] },
+  { name:"06 – Operations > Change Records", icon:"📂", desc:"ISMS change requests (BAU evidence)", docs:[] },
+  { name:"06 – Operations > Access Reviews", icon:"📂", desc:"Periodic access review evidence", docs:[] },
+  { name:"06 – Operations > Vulnerability Scans", icon:"📂", desc:"Scan reports and patching evidence", docs:[] },
+  { name:"06 – Operations > Backup & Recovery Tests", icon:"📂", desc:"Backup verification and DR test results", docs:[] },
+  { name:"07 – Performance & Monitoring", icon:"📁", desc:"IS metrics, KPI dashboard, communication plan", docs:["ISMS-029","ISMS-030"] },
+  { name:"08 – Internal Audit", icon:"📁", desc:"Audit programme, procedure, reports, evidence", docs:["ISMS-031","ISMS-032"] },
+  { name:"09 – Management Review", icon:"📁", desc:"Management review procedure, minutes, inputs/outputs", docs:["ISMS-033"] },
+  { name:"10 – Improvement", icon:"📁", desc:"NCR procedure, NCR records, continual improvement log", docs:["ISMS-034","ISMS-035"] },
+];
+
+// ═══════════════════
+// STATE MANAGEMENT
+// ═══════════════════
+let state = { statuses:{}, changelog:[], journeyChecks:{} };
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('farillio-isms-v3');
+    if (s) state = JSON.parse(s);
+  } catch(e) {}
+  DOCS.forEach(d => {
+    if (!state.statuses[d.id]) state.statuses[d.id] = d.status;
+  });
+  if (!state.changelog) state.changelog = [];
+  if (!state.journeyChecks) state.journeyChecks = {};
+}
+
+function saveState() {
+  try { localStorage.setItem('farillio-isms-v3', JSON.stringify(state)); } catch(e) {}
+}
+
+function getStatus(doc) {
+  const s = state.statuses[doc.id];
+  if (s === 'done' || s === 'progress') return s;
+  if (doc.deps && doc.deps.length > 0) {
+    const unmet = doc.deps.filter(d => d !== 'PHASE3' && d !== 'RM01-UPD' && state.statuses[d] !== 'done');
+    if (unmet.length > 0) return 'blocked';
+  }
+  return s || 'todo';
+}
+
+function cycleStatus(id) {
+  const order = ['todo','progress','done'];
+  const cur = state.statuses[id] || 'todo';
+  const idx = order.indexOf(cur);
+  state.statuses[id] = order[(idx+1) % order.length];
+  addLog('status', `${id} status → ${state.statuses[id]}`);
+  saveState();
+  renderAll();
+}
+
+function addLog(type, msg) {
+  state.changelog.unshift({ time: new Date().toISOString(), type: type || 'edit', msg });
+  if (state.changelog.length > 500) state.changelog.length = 500;
+}
+
+function toggleJourneyCheck(stageIdx, checkIdx) {
+  const key = `${stageIdx}-${checkIdx}`;
+  state.journeyChecks[key] = !state.journeyChecks[key];
+  saveState();
+  renderJourney();
+}
+
+// ═══════════════════
+// VERSION HELPERS
+// ═══════════════════
+function incrementVersion(currentVersion) {
+  if (!currentVersion || currentVersion === '—') return '1.0';
+  const parts = currentVersion.split('.');
+  if (parts.length === 2) {
+    return parts[0] + '.' + (parseInt(parts[1] || 0) + 1);
+  }
+  return currentVersion;
+}
+
+function getFileExtIcon(fileName) {
+  if (!fileName) return { icon: '📄', cls: 'file-ext-default' };
+  const ext = fileName.split('.').pop().toLowerCase();
+  if (ext === 'docx' || ext === 'doc') return { icon: 'W', cls: 'file-ext-docx' };
+  if (ext === 'pdf') return { icon: 'P', cls: 'file-ext-pdf' };
+  if (ext === 'xlsx' || ext === 'xls' || ext === 'csv') return { icon: 'X', cls: 'file-ext-xlsx' };
+  return { icon: '📄', cls: 'file-ext-default' };
+}
+
+function formatFileSize(bytes) {
+  if (!bytes) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+}
+
+// ═══════════════════
+// FILE UPLOAD HANDLER
+// ═══════════════════
+async function handleFileUpload(docId, file, isReplacement) {
+  const doc = DOCS.find(d => d.id === docId);
+  if (!doc) return;
+
+  try {
+    await storeFile(docId, file);
+
+    // Auto-increment version
+    const oldVersion = doc.version;
+    if (isReplacement) {
+      doc.version = incrementVersion(doc.version);
+    } else if (!doc.version || doc.version === '—') {
+      doc.version = '1.0';
+    }
+
+    // Add version history entry
+    if (!doc.versionHistory) doc.versionHistory = [];
+    const action = isReplacement ? 'Document replaced' : 'Document uploaded';
+    doc.versionHistory.push({
+      v: doc.version,
+      date: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+      desc: `${action}: ${file.name} (${formatFileSize(file.size)})`,
+      hasFile: true
+    });
+
+    // If the doc was 'todo', auto-move to 'progress'
+    if (state.statuses[docId] === 'todo') {
+      state.statuses[docId] = 'progress';
+      addLog('status', `${docId} auto-moved to In Progress (file uploaded)`);
+    }
+
+    // Add changelog entry
+    addLog('upload', `${docId} — ${action}: "${file.name}" (${formatFileSize(file.size)})${isReplacement ? `, version ${oldVersion} → ${doc.version}` : ''}`);
+
+    await refreshFileCache();
+    saveState();
+    renderAll();
+    showFlash(`${file.name} uploaded to ${docId}`);
+  } catch(err) {
+    console.error('Upload failed:', err);
+    alert('Upload failed: ' + err.message);
+  }
+}
+
+async function handleFileRemove(docId) {
+  const doc = DOCS.find(d => d.id === docId);
+  if (!doc) return;
+
+  try {
+    await deleteFile(docId);
+    addLog('delete', `${docId} — File removed`);
+    await refreshFileCache();
+    saveState();
+    renderAll();
+    showFlash(`File removed from ${docId}`);
+  } catch(err) {
+    console.error('Delete failed:', err);
+  }
+}
+
+// Quick upload from registry
+function triggerRegistryUpload(docId) {
+  const input = document.getElementById('hiddenRegistryUpload');
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const hasExisting = !!fileMetadataCache[docId];
+    await handleFileUpload(docId, file, hasExisting);
+    input.value = '';
+  };
+  input.click();
+}
+
+// ═══════════════════
+// EXPORT / IMPORT
+// ═══════════════════
+function exportState() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `farillio-isms-state-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showFlash('State exported successfully');
+}
+
+function importState(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      // Merge changelog if present
+      if (imported.changelog) {
+        state = imported;
+      } else {
+        state.statuses = imported.statuses || state.statuses;
+        state.journeyChecks = imported.journeyChecks || state.journeyChecks;
+      }
+      saveState();
+      renderAll();
+      showFlash('State imported successfully');
+    } catch(err) { alert('Invalid file format'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function exportChangelog() {
+  let csv = 'Timestamp,Type,Description\n';
+  state.changelog.forEach(entry => {
+    const time = new Date(entry.time).toISOString();
+    const type = entry.type || 'edit';
+    const msg = (entry.msg || '').replace(/"/g, '""');
+    csv += `"${time}","${type}","${msg}"\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `farillio-isms-changelog-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showFlash('Change log exported as CSV');
+}
+
+async function exportAllFiles() {
+  showFlash('Preparing file list...');
+  const allMeta = await getAllFileMetadata();
+  if (allMeta.length === 0) { alert('No files uploaded yet.'); return; }
+  // Download each file sequentially
+  for (const meta of allMeta) {
+    downloadFile(meta.docId);
+    await new Promise(r => setTimeout(r, 500));
+  }
+  showFlash(`${allMeta.length} file(s) exported`);
+}
+
+function showFlash(msg) {
+  const el = document.createElement('div');
+  el.className = 'export-flash';
+  el.textContent = '✓ ' + msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ═══════════════════
+// TABS
+// ═══════════════════
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById(`panel-${name}`).classList.add('active');
+}
+
+// ═══════════════════
+// RENDER: HEADER STATS
+// ═══════════════════
+function renderStats() {
+  const mainDocs = DOCS.filter(d => d.step > 0);
+  let done=0, prog=0, todo=0, blocked=0;
+  mainDocs.forEach(d => {
+    const s = getStatus(d);
+    if (s==='done') done++;
+    else if (s==='progress') prog++;
+    else if (s==='blocked') blocked++;
+    else todo++;
+  });
+  const total = mainDocs.length;
+  const pct = Math.round((done/total)*100);
+  const filesCount = Object.keys(fileMetadataCache).length;
+  document.getElementById('hDone').textContent = done;
+  document.getElementById('hProg').textContent = prog;
+  document.getElementById('hTodo').textContent = todo;
+  document.getElementById('hBlock').textContent = blocked;
+  document.getElementById('hFiles').textContent = filesCount;
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = `${done}/${total} (${pct}%)`;
+}
+
+// ═══════════════════
+// RENDER: ROADMAP
+// ═══════════════════
+function renderRoadmap() {
+  const container = document.getElementById('roadmapContainer');
+  const search = (document.getElementById('searchRoadmap').value || '').toLowerCase();
+  const filterSt = document.getElementById('filterStatus').value;
+  const filterOw = document.getElementById('filterOwner').value;
+  container.innerHTML = '';
+
+  PHASES.forEach(phase => {
+    let phaseDocs = DOCS.filter(d => d.phase === phase.num && d.step > 0);
+    phaseDocs = phaseDocs.filter(d => {
+      const st = getStatus(d);
+      if (filterSt !== 'all' && st !== filterSt) return false;
+      if (filterOw !== 'all' && d.owner !== filterOw) return false;
+      if (search && !d.title.toLowerCase().includes(search) && !d.id.toLowerCase().includes(search) && !d.clause.toLowerCase().includes(search)) return false;
+      return true;
+    });
+    if (phaseDocs.length === 0 && (search || filterSt !== 'all' || filterOw !== 'all')) return;
+
+    const allPhaseDocs = DOCS.filter(d => d.phase === phase.num && d.step > 0);
+    const doneCount = allPhaseDocs.filter(d => getStatus(d) === 'done').length;
+
+    const section = document.createElement('div');
+    section.className = `phase-section ${phase.cls}`;
+    const header = document.createElement('div');
+    header.className = 'phase-header';
+    header.innerHTML = `
+      <div class="phase-num">${phase.num}</div>
+      <div class="phase-info">
+        <div class="phase-title">Phase ${phase.num} — ${phase.title}</div>
+        <div class="phase-desc">${phase.desc}</div>
+      </div>
+      <div class="phase-counter">${doneCount}/${allPhaseDocs.length}</div>
+      <div class="phase-chevron" id="chev-${phase.num}">▼</div>
+    `;
+    const body = document.createElement('div');
+    body.className = 'phase-body';
+    body.id = `body-${phase.num}`;
+    const list = document.createElement('div');
+    list.className = 'doc-list';
+
+    phaseDocs.forEach(doc => {
+      const st = getStatus(doc);
+      const card = document.createElement('div');
+      card.className = `doc-card status-${st}`;
+      const statusLabel = st === 'done' ? 'Complete' : st === 'progress' ? 'In Progress' : st === 'blocked' ? 'Blocked' : 'To Do';
+      const badgeClass = st === 'done' ? 'badge-done' : st === 'progress' ? 'badge-progress' : st === 'blocked' ? 'badge-blocked' : 'badge-planned';
+      const fileMeta = fileMetadataCache[doc.id];
+
+      let depsHtml = '';
+      if (doc.deps && doc.deps.length) {
+        depsHtml += doc.deps.filter(d => d !== 'PHASE3' && d !== 'RM01-UPD').map(d => `<span class="dep-chip dep-in">← ${d}</span>`).join('');
+      }
+      if (doc.unlocks && doc.unlocks.length) {
+        depsHtml += doc.unlocks.filter(d => d !== 'PHASE3' && d !== 'RM01-UPD').map(d => `<span class="dep-chip dep-out">→ ${d}</span>`).join('');
+      }
+
+      card.innerHTML = `
+        <div class="doc-step ${st}">${doc.step}</div>
+        <div class="doc-content">
+          <div class="doc-row-top">
+            <span class="doc-id-badge">${doc.id}</span>
+            <span class="doc-name">${doc.title}</span>
+            ${doc.version && doc.version !== '—' ? `<span class="doc-version">v${doc.version}</span>` : ''}
+            ${fileMeta ? `<span class="doc-file-indicator">📎 ${fileMeta.fileName.split('.').pop().toUpperCase()}</span>` : ''}
+            <span class="doc-status-badge ${badgeClass}">${statusLabel}</span>
+          </div>
+          <div class="doc-meta">
+            <span class="doc-meta-item"><span class="doc-meta-label">Clause</span> ${doc.clause}</span>
+            <span class="doc-meta-item"><span class="doc-meta-label">Owner</span> ${doc.owner}</span>
+            <span class="doc-meta-item"><span class="doc-meta-label">Type</span> ${doc.type}</span>
+            <span class="doc-meta-item"><span class="doc-meta-label">File to</span> ${doc.folder}</span>
+          </div>
+          ${doc.note ? `<div class="doc-note">${doc.note}${doc.isWorkshop ? ' ⚠️ Requires workshops' : ''}</div>` : ''}
+          ${depsHtml ? `<div class="doc-deps">${depsHtml}</div>` : ''}
+        </div>
+        <div class="doc-toggle ${st === 'done' ? 'checked' : ''}" onclick="event.stopPropagation(); cycleStatus('${doc.id}')" title="Click to cycle: To Do → In Progress → Done">${st === 'done' ? '✓' : st === 'progress' ? '◐' : ''}</div>
+      `;
+      card.addEventListener('click', () => showModal('edit', doc.id));
+      list.appendChild(card);
+
+      if (doc.id === 'ISMS-010') {
+        const gate = document.createElement('div');
+        gate.className = 'gate-marker';
+        gate.innerHTML = '🚪 PHASE 1 COMPLETE — Foundation in place. Risk scoring, SoA, and classification can proceed in parallel.';
+        list.appendChild(gate);
+      }
+      if (doc.id === 'ISMS-016') {
+        const gate = document.createElement('div');
+        gate.className = 'gate-marker';
+        gate.innerHTML = '🚪 PHASE 2 GATE — Classification scheme + SoA unlock Phase 3 policies.';
+        list.appendChild(gate);
+      }
+    });
+
+    body.appendChild(list);
+    section.appendChild(header);
+    section.appendChild(body);
+    container.appendChild(section);
+    header.addEventListener('click', () => {
+      const b = document.getElementById(`body-${phase.num}`);
+      const c = document.getElementById(`chev-${phase.num}`);
+      if (b.style.maxHeight && b.style.maxHeight !== '0px') {
+        b.style.maxHeight = '0px';
+        c.classList.add('collapsed');
+      } else {
+        b.style.maxHeight = b.scrollHeight + 'px';
+        c.classList.remove('collapsed');
+      }
+    });
+    setTimeout(() => { body.style.maxHeight = body.scrollHeight + 'px'; }, 10);
+  });
+}
+
+// ═══════════════════
+// RENDER: REGISTRY
+// ═══════════════════
+function renderRegistry() {
+  const mainDocs = DOCS.filter(d => d.step > 0);
+  const done = mainDocs.filter(d => getStatus(d) === 'done').length;
+  const total = mainDocs.length;
+  const withVersion = DOCS.filter(d => d.version && d.version !== '—').length;
+  const filesCount = Object.keys(fileMetadataCache).length;
+  const kpiGrid = document.getElementById('kpiGrid');
+  kpiGrid.innerHTML = `
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--green)">${done}</div><div class="kpi-label">Documents Built</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--amber)">${total - done}</div><div class="kpi-label">Remaining</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--blue)">${filesCount}</div><div class="kpi-label">Files Uploaded</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--purple)">${withVersion}</div><div class="kpi-label">Versioned</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--burgundy)">${Math.round((done/total)*100)}%</div><div class="kpi-label">Completion</div></div>
+    <div class="kpi-card"><div class="kpi-value" style="color:var(--slate-700)">${DOCS.length}</div><div class="kpi-label">Total Documents</div></div>
+  `;
+
+  const folderSelect = document.getElementById('filterRegFolder');
+  const folders = [...new Set(DOCS.map(d => d.folder))].sort();
+  if (folderSelect.options.length <= 1) {
+    folders.forEach(f => { const o = document.createElement('option'); o.value = f; o.textContent = f; folderSelect.appendChild(o); });
+  }
+
+  const search = (document.getElementById('searchRegistry').value || '').toLowerCase();
+  const filterFolder = document.getElementById('filterRegFolder').value;
+  const filterFile = document.getElementById('filterRegFileStatus').value;
+
+  const tbody = document.getElementById('registryBody');
+  tbody.innerHTML = '';
+
+  DOCS.filter(d => {
+    if (search && !d.title.toLowerCase().includes(search) && !d.id.toLowerCase().includes(search)) return false;
+    if (filterFolder !== 'all' && d.folder !== filterFolder) return false;
+    if (filterFile === 'uploaded' && !fileMetadataCache[d.id]) return false;
+    if (filterFile === 'missing' && fileMetadataCache[d.id]) return false;
+    return true;
+  }).forEach(d => {
+    const st = getStatus(d);
+    const statusLabel = st === 'done' ? 'Complete' : st === 'progress' ? 'In Progress' : st === 'blocked' ? 'Blocked' : 'Planned';
+    const badgeClass = st === 'done' ? 'badge-done' : st === 'progress' ? 'badge-progress' : st === 'blocked' ? 'badge-blocked' : 'badge-planned';
+    const fileMeta = fileMetadataCache[d.id];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="doc-id-badge">${d.id}</span></td>
+      <td style="font-weight:600;font-size:11px;">${d.title}</td>
+      <td>${d.type}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:10px;">${d.clause}</td>
+      <td>${d.version && d.version !== '—' ? `<span class="doc-version">v${d.version}</span>` : '<span style="color:var(--slate-400)">—</span>'}</td>
+      <td><span class="doc-status-badge ${badgeClass}">${statusLabel}</span></td>
+      <td>
+        ${fileMeta
+          ? `<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+               <button class="btn-download-inline" onclick="event.stopPropagation(); downloadFile('${d.id}')" title="Download ${fileMeta.fileName}">⬇ ${fileMeta.fileName.split('.').pop().toUpperCase()}</button>
+               ${isEditableFormat(fileMeta.fileName) ? `<button class="btn-edit-content" onclick="event.stopPropagation(); openDocumentEditor('${d.id}')" title="Edit content">✏️</button>` : ''}
+               <button class="btn-upload-inline" onclick="event.stopPropagation(); triggerRegistryUpload('${d.id}')" title="Replace file">↻</button>
+             </div>`
+          : `<button class="btn-upload-inline" onclick="event.stopPropagation(); triggerRegistryUpload('${d.id}')">⬆ Upload</button>`
+        }
+      </td>
+      <td style="font-size:10px;">${d.classification || 'Internal'}</td>
+      <td style="font-size:10px;">${d.owner}</td>
+      <td><button class="btn btn-sm btn-outline" onclick="showModal('edit','${d.id}')">Edit</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ═══════════════════
+// RENDER: VERSIONS
+// ═══════════════════
+function renderVersions() {
+  const container = document.getElementById('versionsContainer');
+  const search = (document.getElementById('searchVersions').value || '').toLowerCase();
+  container.innerHTML = '';
+
+  const docsWithHistory = DOCS.filter(d => d.versionHistory && d.versionHistory.length > 0)
+    .filter(d => !search || d.title.toLowerCase().includes(search) || d.id.toLowerCase().includes(search));
+
+  docsWithHistory.forEach(d => {
+    const fileMeta = fileMetadataCache[d.id];
+    const card = document.createElement('div');
+    card.className = 'info-card';
+    card.innerHTML = `
+      <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="doc-id-badge">${d.id}</span>
+        ${d.title}
+        <span class="doc-version" style="margin-left:auto;">Current: v${d.version}</span>
+        ${fileMeta ? `<span class="doc-file-indicator" style="margin-left:4px;">📎 ${fileMeta.fileName}</span>` : ''}
+      </h3>
+      ${fileMeta ? `<div style="margin-top:8px;display:flex;gap:6px;">
+        <button class="btn btn-sm btn-success" onclick="downloadFile('${d.id}')">⬇ Download Current File</button>
+        ${isEditableFormat(fileMeta.fileName) ? `<button class="btn-edit-content" onclick="openDocumentEditor('${d.id}')">✏️ Edit Content</button>` : ''}
+        <button class="btn btn-sm btn-outline" onclick="triggerRegistryUpload('${d.id}')">↻ Replace File</button>
+      </div>` : `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="triggerRegistryUpload('${d.id}')">⬆ Upload File</button></div>`}
+      <div class="version-timeline" style="margin-top:12px;">
+        ${d.versionHistory.map(v => `
+          <div class="version-entry">
+            <span class="version-badge">v${v.v}</span>
+            <div class="version-info">
+              <div class="version-date">${v.date}</div>
+              <div class="version-desc">${v.desc}${v.hasFile ? '<span class="version-file-tag">📎 File</span>' : ''}${v.editedInBrowser ? '<span class="version-file-tag" style="background:#fef3c7;color:#92400e;">✏️ In-browser edit</span>' : ''}</div>
+            </div>
+          </div>
+        `).reverse().join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  if (docsWithHistory.length === 0) {
+    container.innerHTML = '<div class="info-card"><p>No version history found matching your search.</p></div>';
+  }
+}
+
+// ═══════════════════
+// RENDER: FILING
+// ═══════════════════
+function renderFiling() {
+  const container = document.getElementById('filingContainer');
+  container.innerHTML = '';
+  FILING_STRUCTURE.forEach(folder => {
+    const node = document.createElement('div');
+    node.className = 'folder-node';
+    const docs = folder.docs.map(id => DOCS.find(d => d.id === id)).filter(Boolean);
+    const doneCount = docs.filter(d => getStatus(d) === 'done').length;
+    const filesInFolder = docs.filter(d => fileMetadataCache[d.id]).length;
+
+    node.innerHTML = `
+      <div class="folder-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+        <span class="folder-icon">${folder.icon}</span>
+        <span>${folder.name}</span>
+        ${filesInFolder > 0 ? `<span style="font-size:9px;background:#dbeafe;color:#1d4ed8;padding:1px 5px;border-radius:4px;font-weight:700;">📎 ${filesInFolder}</span>` : ''}
+        <span class="folder-count">${doneCount}/${docs.length > 0 ? docs.length : '—'}</span>
+      </div>
+      <div class="folder-children" style="display:${docs.length > 0 ? 'block' : 'none'}">
+        <div style="font-size:10px;color:var(--slate-400);padding:4px 10px;margin-bottom:4px;">${folder.desc}</div>
+        ${docs.length > 0 ? docs.map(d => {
+          const st = getStatus(d);
+          const dotColor = st === 'done' ? '#4ade80' : st === 'progress' ? '#fbbf24' : st === 'blocked' ? '#f87171' : '#cbd5e1';
+          const fMeta = fileMetadataCache[d.id];
+          return `<div class="folder-doc-item">
+            <div class="folder-doc-status" style="background:${dotColor}"></div>
+            <span class="doc-id-badge" style="font-size:9px;">${d.id}</span>
+            <span style="flex:1;">${d.title}</span>
+            ${fMeta ? `<button class="btn-download-inline" onclick="downloadFile('${d.id}')" style="font-size:9px;">⬇ ${fMeta.fileName.split('.').pop().toUpperCase()}</button>${isEditableFormat(fMeta.fileName) ? `<button class="btn-edit-content" onclick="openDocumentEditor('${d.id}')" style="font-size:9px;padding:2px 6px;">✏️</button>` : ''}` : ''}
+            ${d.version && d.version !== '—' ? `<span class="doc-version" style="font-size:9px;">v${d.version}</span>` : ''}
+          </div>`;
+        }).join('') : '<div style="font-size:10px;color:var(--slate-400);padding:4px 10px;font-style:italic;">No named documents — operational evidence records only</div>'}
+      </div>
+    `;
+    container.appendChild(node);
+  });
+}
+
+// ═══════════════════
+// RENDER: JOURNEY
+// ═══════════════════
+function renderJourney() {
+  const container = document.getElementById('journeyContainer');
+  container.innerHTML = '';
+  const timeline = document.createElement('div');
+  timeline.className = 'journey-timeline';
+
+  CERTIFICATION_STAGES.forEach((stage, si) => {
+    const el = document.createElement('div');
+    el.className = `journey-stage stage-${stage.status}`;
+    el.setAttribute('data-stage', stage.stage);
+    const checksHtml = stage.checks.map((check, ci) => {
+      const key = `${si}-${ci}`;
+      const checked = state.journeyChecks[key];
+      return `<div class="journey-check-item">
+        <div class="journey-check-icon ${checked ? 'checked' : ''}" onclick="toggleJourneyCheck(${si},${ci})">${checked ? '✓' : ''}</div>
+        <span>${check}</span>
+      </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="journey-title">${stage.title}</div>
+      <div class="journey-timeline-label">${stage.timeline}</div>
+      <div class="journey-description">${stage.desc}</div>
+      <div class="journey-checklist">${checksHtml}</div>
+    `;
+    timeline.appendChild(el);
+  });
+  container.appendChild(timeline);
+}
+
+// ═══════════════════
+// RENDER: CHANGELOG
+// ═══════════════════
+let changelogFilter = 'all';
+
+function setChangelogFilter(type) {
+  changelogFilter = type;
+  document.querySelectorAll('.changelog-filter-btn').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  renderChangelog();
+}
+
+function renderChangelog() {
+  // Render filter bar
+  const filtersContainer = document.getElementById('changelogFilters');
+  const types = [
+    { key: 'all', label: 'All' },
+    { key: 'upload', label: '📎 Uploads' },
+    { key: 'version', label: '🔄 Versions' },
+    { key: 'status', label: '📊 Status' },
+    { key: 'create', label: '➕ Created' },
+    { key: 'edit', label: '✏️ Edits' },
+    { key: 'delete', label: '🗑 Deletions' },
+  ];
+  filtersContainer.innerHTML = types.map(t =>
+    `<button class="changelog-filter-btn ${changelogFilter === t.key ? 'active' : ''}" onclick="setChangelogFilter('${t.key}')">${t.label}</button>`
+  ).join('');
+
+  const container = document.getElementById('changelogContainer');
+  const search = (document.getElementById('searchChangelog').value || '').toLowerCase();
+
+  if (!state.changelog || state.changelog.length === 0) {
+    container.innerHTML = '<div style="font-size:12px;color:var(--slate-400);padding:8px;">No changes recorded yet. Status changes, uploads, and edits will appear here automatically.</div>';
+    return;
+  }
+
+  let filtered = state.changelog;
+  if (changelogFilter !== 'all') {
+    filtered = filtered.filter(e => e.type === changelogFilter);
+  }
+  if (search) {
+    filtered = filtered.filter(e => (e.msg || '').toLowerCase().includes(search));
+  }
+
+  container.innerHTML = filtered.slice(0, 200).map(entry => {
+    const type = entry.type || 'edit';
+    const typeLabels = { status:'STATUS', upload:'UPLOAD', version:'VERSION', create:'CREATE', edit:'EDIT', delete:'DELETE' };
+    const typeCls = { status:'changelog-type-status', upload:'changelog-type-upload', version:'changelog-type-version', create:'changelog-type-create', edit:'changelog-type-edit', delete:'changelog-type-delete' };
+    return `
+      <div class="changelog-entry">
+        <span class="changelog-time">${new Date(entry.time).toLocaleString('en-GB', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>
+        <span class="changelog-type ${typeCls[type] || 'changelog-type-edit'}">${typeLabels[type] || 'EDIT'}</span>
+        <span>${entry.msg}</span>
+      </div>
+    `;
+  }).join('');
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div style="font-size:12px;color:var(--slate-400);padding:8px;">No matching entries found.</div>';
+  }
+}
+
+// ═══════════════════
+// MODAL
+// ═══════════════════
+function showModal(mode, docId) {
+  const backdrop = document.getElementById('modalBackdrop');
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  backdrop.classList.add('show');
+
+  if (mode === 'edit' && docId) {
+    const doc = DOCS.find(d => d.id === docId);
+    if (!doc) return;
+    const st = getStatus(doc);
+    const fileMeta = fileMetadataCache[docId];
+
+    title.textContent = `${doc.id} — ${doc.title}`;
+    body.innerHTML = `
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="mStatus">
+            <option value="todo" ${st==='todo'?'selected':''}>To Do</option>
+            <option value="progress" ${st==='progress'?'selected':''}>In Progress</option>
+            <option value="done" ${st==='done'?'selected':''}>Complete</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Version</label>
+          <input class="form-input" id="mVersion" value="${doc.version || ''}" placeholder="e.g. 1.1">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Owner</label>
+          <input class="form-input" id="mOwner" value="${doc.owner}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Classification</label>
+          <select class="form-select" id="mClass">
+            <option value="Public" ${'Public'===doc.classification?'selected':''}>Public</option>
+            <option value="Internal" ${'Internal'===doc.classification?'selected':''}>Internal</option>
+            <option value="Confidential" ${'Confidential'===doc.classification?'selected':''}>Confidential</option>
+            <option value="Restricted" ${'Restricted'===doc.classification?'selected':''}>Restricted</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- FILE UPLOAD SECTION -->
+      <div class="form-group">
+        <label class="form-label">Document File</label>
+        ${fileMeta ? `
+          <div class="file-attached-card" id="fileAttachedCard">
+            <div class="file-attached-icon ${getFileExtIcon(fileMeta.fileName).cls}">
+              ${getFileExtIcon(fileMeta.fileName).icon}
+            </div>
+            <div class="file-attached-info">
+              <div class="file-attached-name">${fileMeta.fileName}</div>
+              <div class="file-attached-meta">${formatFileSize(fileMeta.fileSize)} · Uploaded ${new Date(fileMeta.uploadedAt).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+            </div>
+            <div class="file-attached-actions">
+              <button class="btn btn-sm btn-success" onclick="downloadFile('${docId}')">⬇ Download</button>
+              ${isEditableFormat(fileMeta.fileName) ? `<button class="btn-edit-content" onclick="closeModal(); openDocumentEditor('${docId}')">✏️ Edit Content</button>` : ''}
+              <button class="btn btn-sm btn-outline" onclick="document.getElementById('mFileReplace').click()">↻ Replace</button>
+              <button class="btn btn-sm btn-danger" onclick="confirmRemoveFile('${docId}')">✕</button>
+            </div>
+          </div>
+          <input type="file" id="mFileReplace" style="display:none" onchange="modalReplaceFile('${docId}', this)">
+        ` : `
+          <div class="upload-zone" id="uploadZone"
+               ondragover="event.preventDefault(); this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="event.preventDefault(); this.classList.remove('drag-over'); modalDropFile('${docId}', event)">
+            <div class="upload-zone-icon">📤</div>
+            <div class="upload-zone-title">Drop file here or click to upload</div>
+            <div class="upload-zone-hint">.docx, .pdf, .xlsx, or any document format</div>
+            <input type="file" onchange="modalUploadFile('${docId}', this)">
+          </div>
+        `}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="mNote">${doc.note || ''}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Add Version History Entry</label>
+        <textarea class="form-textarea" id="mNewVersion" placeholder="Describe changes for this version..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-ghost" style="color:var(--slate-600);border-color:var(--slate-200);background:white;" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveDocEdit('${doc.id}')">Save Changes</button>
+      </div>
+
+      ${doc.versionHistory ? `
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--slate-200);">
+          <div class="form-label" style="margin-bottom:8px;">Version History</div>
+          <div class="version-timeline">
+            ${doc.versionHistory.map(v => `
+              <div class="version-entry">
+                <span class="version-badge">v${v.v}</span>
+                <div class="version-info">
+                  <div class="version-date">${v.date}</div>
+                  <div class="version-desc">${v.desc}${v.hasFile ? '<span class="version-file-tag">📎 File</span>' : ''}${v.editedInBrowser ? '<span class="version-file-tag" style="background:#fef3c7;color:#92400e;">✏️ In-browser edit</span>' : ''}</div>
+                </div>
+              </div>
+            `).reverse().join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--slate-200);">
+        <div class="form-label" style="margin-bottom:8px;">Document Metadata</div>
+        <div style="font-size:11px;color:var(--slate-500);display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">
+          <div><strong>Type:</strong> ${doc.type}</div>
+          <div><strong>ISO Clause:</strong> ${doc.clause}</div>
+          <div><strong>Filing Location:</strong> ${doc.folder}</div>
+          <div><strong>Phase:</strong> ${doc.phase}</div>
+          ${doc.deps && doc.deps.length ? `<div><strong>Depends on:</strong> ${doc.deps.join(', ')}</div>` : ''}
+          ${doc.unlocks && doc.unlocks.length ? `<div><strong>Unlocks:</strong> ${doc.unlocks.join(', ')}</div>` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    title.textContent = 'Add New Document';
+    body.innerHTML = `
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Document ID</label>
+          <input class="form-input" id="aId" placeholder="e.g. ISMS-037">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input class="form-input" id="aTitle" placeholder="Document title">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Type</label>
+          <select class="form-select" id="aType">
+            <option>Policy</option><option>Procedure</option><option>Document</option>
+            <option>Register</option><option>Plan</option><option>Programme</option>
+            <option>Report</option><option>Framework</option><option>Reference</option>
+            <option>Spreadsheet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ISO Clause</label>
+          <input class="form-input" id="aClause" placeholder="e.g. A.5.12">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Owner</label>
+          <input class="form-input" id="aOwner" value="ISMS Manager">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phase</label>
+          <select class="form-select" id="aPhase">
+            ${PHASES.map(p => `<option value="${p.num}">Phase ${p.num} — ${p.title}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Filing Location</label>
+        <select class="form-select" id="aFolder">
+          ${FILING_STRUCTURE.map(f => `<option>${f.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Classification</label>
+        <select class="form-select" id="aClassification">
+          <option value="Public">Public</option>
+          <option value="Internal" selected>Internal</option>
+          <option value="Confidential">Confidential</option>
+          <option value="Restricted">Restricted</option>
+        </select>
+      </div>
+
+      <!-- FILE UPLOAD FOR NEW DOCS -->
+      <div class="form-group">
+        <label class="form-label">Upload Document File (Optional)</label>
+        <div class="upload-zone" id="addUploadZone"
+             ondragover="event.preventDefault(); this.classList.add('drag-over')"
+             ondragleave="this.classList.remove('drag-over')"
+             ondrop="event.preventDefault(); this.classList.remove('drag-over'); addDocDropFile(event)">
+          <div class="upload-zone-icon">📤</div>
+          <div class="upload-zone-title">Drop file here or click to upload</div>
+          <div class="upload-zone-hint">.docx, .pdf, .xlsx, or any document format</div>
+          <input type="file" id="aFile" onchange="addDocFileSelected(this)">
+        </div>
+        <div id="addFilePreview" style="display:none;margin-top:8px;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="aNote"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-ghost" style="color:var(--slate-600);border-color:var(--slate-200);background:white;" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="addNewDoc()">Add Document</button>
+      </div>
+    `;
+  }
+}
+
+// New doc file handling
+let pendingAddFile = null;
+
+function addDocFileSelected(input) {
+  pendingAddFile = input.files[0] || null;
+  updateAddFilePreview();
+}
+
+function addDocDropFile(event) {
+  pendingAddFile = event.dataTransfer.files[0] || null;
+  updateAddFilePreview();
+}
+
+function updateAddFilePreview() {
+  const preview = document.getElementById('addFilePreview');
+  if (!pendingAddFile) { preview.style.display = 'none'; return; }
+  const fi = getFileExtIcon(pendingAddFile.name);
+  preview.style.display = 'block';
+  preview.innerHTML = `
+    <div class="file-attached-card">
+      <div class="file-attached-icon ${fi.cls}">${fi.icon}</div>
+      <div class="file-attached-info">
+        <div class="file-attached-name">${pendingAddFile.name}</div>
+        <div class="file-attached-meta">${formatFileSize(pendingAddFile.size)}</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="pendingAddFile=null; updateAddFilePreview();">✕ Remove</button>
+    </div>
+  `;
+}
+
+// Modal file upload/replace handlers
+async function modalUploadFile(docId, input) {
+  const file = input.files[0];
+  if (!file) return;
+  await handleFileUpload(docId, file, false);
+  closeModal();
+  showModal('edit', docId);
+}
+
+async function modalReplaceFile(docId, input) {
+  const file = input.files[0];
+  if (!file) return;
+  await handleFileUpload(docId, file, true);
+  closeModal();
+  showModal('edit', docId);
+}
+
+async function modalDropFile(docId, event) {
+  const file = event.dataTransfer.files[0];
+  if (!file) return;
+  const hasExisting = !!fileMetadataCache[docId];
+  await handleFileUpload(docId, file, hasExisting);
+  closeModal();
+  showModal('edit', docId);
+}
+
+function confirmRemoveFile(docId) {
+  const overlay = document.createElement('div');
+  overlay.className = 'confirm-overlay';
+  overlay.innerHTML = `
+    <div class="confirm-box">
+      <h4>Remove File?</h4>
+      <p>This will permanently delete the uploaded file for ${docId}. The document record and version history will be preserved. This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" style="color:var(--slate-600);border-color:var(--slate-200);background:white;" onclick="this.closest('.confirm-overlay').remove()">Cancel</button>
+        <button class="btn btn-danger" onclick="this.closest('.confirm-overlay').remove(); handleFileRemove('${docId}'); closeModal(); showModal('edit','${docId}');">Remove File</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function saveDocEdit(id) {
+  const doc = DOCS.find(d => d.id === id);
+  if (!doc) return;
+
+  const newStatus = document.getElementById('mStatus').value;
+  const newVersion = document.getElementById('mVersion').value;
+  const newOwner = document.getElementById('mOwner').value;
+  const newClass = document.getElementById('mClass').value;
+  const newNote = document.getElementById('mNote').value;
+  const newVersionDesc = document.getElementById('mNewVersion').value;
+
+  if (state.statuses[id] !== newStatus) addLog('status', `${id} status changed to ${newStatus}`);
+  if (doc.version !== newVersion && newVersion) addLog('version', `${id} version updated to v${newVersion}`);
+  if (doc.owner !== newOwner) addLog('edit', `${id} owner changed to ${newOwner}`);
+
+  state.statuses[id] = newStatus;
+  doc.version = newVersion || doc.version;
+  doc.owner = newOwner;
+  doc.classification = newClass;
+  doc.note = newNote;
+
+  if (newVersionDesc.trim()) {
+    if (!doc.versionHistory) doc.versionHistory = [];
+    doc.versionHistory.push({
+      v: newVersion || doc.version,
+      date: new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}),
+      desc: newVersionDesc.trim()
+    });
+    addLog('version', `${id} version history entry: ${newVersionDesc.trim().substring(0,80)}`);
+  }
+
+  saveState();
+  closeModal();
+  renderAll();
+  showFlash(`${id} updated successfully`);
+}
+
+async function addNewDoc() {
+  const id = document.getElementById('aId').value.trim();
+  const title = document.getElementById('aTitle').value.trim();
+  if (!id || !title) { alert('Document ID and Title are required'); return; }
+  if (DOCS.find(d => d.id === id)) { alert('Document ID already exists'); return; }
+
+  const newDoc = {
+    id, title,
+    type: document.getElementById('aType').value,
+    clause: document.getElementById('aClause').value,
+    folder: document.getElementById('aFolder').value,
+    owner: document.getElementById('aOwner').value,
+    phase: parseInt(document.getElementById('aPhase').value),
+    step: DOCS.filter(d => d.phase === parseInt(document.getElementById('aPhase').value)).length + 1,
+    status: 'todo',
+    version: pendingAddFile ? '1.0' : '—',
+    classification: document.getElementById('aClassification').value,
+    deps: [],
+    unlocks: [],
+    note: document.getElementById('aNote').value,
+    versionHistory: []
+  };
+
+  // If file was attached, store it and add version history
+  if (pendingAddFile) {
+    try {
+      await storeFile(id, pendingAddFile);
+      newDoc.versionHistory.push({
+        v: '1.0',
+        date: new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}),
+        desc: `Initial upload: ${pendingAddFile.name} (${formatFileSize(pendingAddFile.size)})`,
+        hasFile: true
+      });
+      newDoc.status = 'progress';
+      state.statuses[id] = 'progress';
+      addLog('upload', `${id} — Initial file uploaded: "${pendingAddFile.name}" (${formatFileSize(pendingAddFile.size)})`);
+      await refreshFileCache();
+    } catch(err) {
+      console.error('File upload failed:', err);
+    }
+    pendingAddFile = null;
+  } else {
+    state.statuses[id] = 'todo';
+  }
+
+  DOCS.push(newDoc);
+  if (!state.statuses[id]) state.statuses[id] = newDoc.status;
+  addLog('create', `New document added: ${id} — ${title}`);
+  saveState();
+  closeModal();
+  renderAll();
+  showFlash(`${id} added to the register`);
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('show');
+  pendingAddFile = null;
+}
+
+// ═══════════════════
+// RENDER ALL
+// ═══════════════════
+function renderAll() {
+  renderStats();
+  renderRoadmap();
+  renderRegistry();
+  renderVersions();
+  renderFiling();
+  renderJourney();
+  renderChangelog();
+}
+
+// ═══════════════════
+// INIT
+// ═══════════════════
+loadState();
+refreshFileCache().then(() => renderAll());
+</script>
+</body>
+</html>
